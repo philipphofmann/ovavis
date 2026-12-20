@@ -9,6 +9,41 @@ const d = dicts[lang];
 const other = d.switchTo;
 const shots = lang === 'de' ? '/shots/de/' : '/shots/';
 const url = (p: string) => SITE + p;
+const bgIds = ['aurora', 'rose', 'mint', 'iris', 'dusk', 'night'];
+// Swatch fills copy the glow colors and strengths of each background in src/app.css.
+const C = { bloom: '#ff3d6e', mint: '#7ce0c3', iris: '#8f7bff', apricot: '#ffb38a' };
+const mix = (c: string, p: number) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
+const glow = (g: [string, number][]) => g.map(([c, p], i) => `radial-gradient(circle at ${['25% 20%', '85% 35%', '45% 95%'][i]}, ${mix(c, p)}, transparent 70%)`).join(', ');
+const ink = { dark: ['#170d22', '#24142f'], light: ['#fbfaf9', '#f1edf0'] };
+const base = (a: string, b: string) => `linear-gradient(160deg, ${a}, ${b})`;
+const blend = (c: string, p: number, m: 'dark' | 'light') => `color-mix(in srgb, ${c} ${p}%, ${m === 'dark' ? 'black' : ink.light[0]})`;
+const fills: Record<string, { dark: string; light: string }> = {
+  aurora: {
+    dark: glow([[C.mint, 75], [C.bloom, 45], [C.iris, 50]]) + ', ' + base(ink.dark[1], ink.dark[0]),
+    light: glow([[C.mint, 85], [C.bloom, 68], [C.iris, 82]]) + ', ' + base(ink.light[0], ink.light[1]),
+  },
+  rose: {
+    dark: glow([[C.bloom, 50], [C.apricot, 15], [C.bloom, 45]]) + ', ' + base(blend(C.bloom, 17, 'dark'), blend(C.bloom, 14, 'dark')),
+    light: glow([[C.bloom, 81], [C.apricot, 38], [C.bloom, 68]]) + ', ' + base(blend(C.bloom, 16, 'light'), blend(C.bloom, 10, 'light')),
+  },
+  mint: {
+    dark: glow([[C.mint, 15], [C.mint, 10], [C.mint, 15]]) + ', ' + base(blend(C.mint, 19, 'dark'), blend(C.mint, 16, 'dark')),
+    light: glow([[C.mint, 68], [C.mint, 43], [C.mint, 61]]) + ', ' + base(blend(C.mint, 22, 'light'), blend(C.mint, 14, 'light')),
+  },
+  iris: {
+    dark: glow([[C.iris, 40], [C.iris, 15], [C.iris, 30]]) + ', ' + base(blend(C.iris, 23, 'dark'), blend(C.iris, 20, 'dark')),
+    light: glow([[C.iris, 74], [C.iris, 41], [C.iris, 61]]) + ', ' + base(blend(C.iris, 20, 'light'), blend(C.iris, 13, 'light')),
+  },
+  dusk: {
+    dark: glow([[C.apricot, 25], [C.bloom, 20], [C.apricot, 20]]) + ', ' + base(blend(C.apricot, 18, 'dark'), blend(C.apricot, 15, 'dark')),
+    light: glow([[C.apricot, 74], [C.bloom, 41], [C.apricot, 68]]) + ', ' + base(blend(C.apricot, 26, 'light'), blend(C.apricot, 17, 'light')),
+  },
+  night: {
+    dark: glow([[C.iris, 16], [C.bloom, 9], [C.iris, 11]]) + ', ' + base('color-mix(in srgb, #24142f 65%, black)', 'color-mix(in srgb, #170d22 65%, black)'),
+    light: glow([[C.iris, 35], [C.bloom, 19], [C.iris, 30]]) + ', ' + base(blend(C.iris, 9, 'light'), blend(C.iris, 5, 'light')),
+  },
+};
+const bgDir = shots + 'bg/';
 const navItems = [
   ['#privacy', d.nav.privacy],
   ['#features', d.nav.features],
@@ -117,6 +152,33 @@ const navItems = [
             ))}
           </div>
           <p class="notice glass-card" data-reveal><strong>{d.features.noticeStrong}</strong> {d.features.notice}</p>
+        </div>
+      </section>
+
+      <section id="backgrounds">
+        <div class="wrap bgs">
+          <div class="bgs-text" data-reveal>
+            <div class="section-head">
+              <h2>{d.bgSec.h}</h2>
+              <p>{d.bgSec.lede}</p>
+            </div>
+            <div class="bgs-pick" data-dir={bgDir} data-alt={d.bgSec.alt} data-light={d.bgSec.light} data-dark={d.bgSec.dark} hidden>
+              <p class="bgs-label" id="bgs-mode-l">{d.bgSec.modeLabel}</p>
+              <div class="bgs-mode" role="group" aria-labelledby="bgs-mode-l">
+                <button type="button" data-mode="dark" aria-pressed="true">{d.bgSec.dark}</button>
+                <button type="button" data-mode="light" aria-pressed="false">{d.bgSec.light}</button>
+              </div>
+              <p class="bgs-label" id="bgs-bg-l">{d.bgSec.bgLabel}: <span class="bgs-name" aria-live="polite">{d.bgSec.names[0]}</span></p>
+              <div class="bgs-swatches" role="group" aria-labelledby="bgs-bg-l">
+                {bgIds.map((id, i) => (
+                  <button type="button" class="bgs-swatch" data-bg={id} data-name={d.bgSec.names[i]} aria-label={d.bgSec.names[i]} aria-pressed={i === 0 ? 'true' : 'false'} style={`--fd: ${fills[id].dark}; --fl: ${fills[id].light}`}><i></i></button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <figure class="phone bgs-phone" data-reveal>
+            <img id="bgs-img" src={bgDir + 'dark-aurora.webp'} width="720" height="1561" alt={d.bgSec.alt.replace('{bg}', d.bgSec.names[0]).replace('{mode}', d.bgSec.dark.toLowerCase())} loading="lazy" />
+          </figure>
         </div>
       </section>
 
@@ -245,7 +307,64 @@ const navItems = [
         addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
       })();
     </script>
+    <script is:inline>
+      (() => {
+        const pick = document.querySelector('.bgs-pick');
+        const img = document.getElementById('bgs-img');
+        if (!pick || !img) return;
+        pick.hidden = false;
+        const modes = pick.querySelectorAll('.bgs-mode button');
+        const swatches = pick.querySelectorAll('.bgs-swatch');
+        const nameEl = pick.querySelector('.bgs-name');
+        let mode = 'dark', bg = 'aurora', name = nameEl.textContent;
+        const render = () => {
+          pick.dataset.mode = mode;
+          const label = pick.dataset[mode];
+          modes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+          swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bg === bg)));
+          nameEl.textContent = name;
+          const next = pick.dataset.dir + mode + '-' + bg + '.webp';
+          if (img.getAttribute('src') === next) return;
+          const done = () => { img.alt = pick.dataset.alt.replace('{bg}', name).replace('{mode}', label.toLowerCase()); };
+          const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const probe = new Image();
+          probe.onload = () => {
+            img.src = next;
+            img.loading = 'eager';
+            done();
+            if (!calm) img.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+          };
+          probe.src = next;
+        };
+        // Start in the visitor's own light or dark setting.
+        if (matchMedia('(prefers-color-scheme: light)').matches) mode = 'light';
+        render();
+        modes.forEach((b) => b.addEventListener('click', () => { mode = b.dataset.mode; render(); }));
+        swatches.forEach((b) => b.addEventListener('click', () => { bg = b.dataset.bg; name = b.dataset.name; render(); }));
+      })();
+    </script>
     <style is:global>
+      .bgs { display: grid; gap: 32px; align-items: center; }
+      .bgs-phone { flex: none; width: min(72vw, 300px); margin: 0 auto; }
+      .bgs-phone img { aspect-ratio: 720 / 1561; height: auto; }
+      .bgs-pick[hidden] { display: none; }
+      .bgs-label { margin: 0 0 10px; font-size: 15px; font-weight: 500; color: var(--ink-soft); }
+      .bgs-name { color: var(--ink); font-weight: 650; }
+      .bgs-mode { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 28px; border-radius: 999px; background: var(--glass); box-shadow: var(--glass-shadow); }
+      .bgs-mode button { min-height: 44px; min-width: 88px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+      .bgs-mode button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 650; box-shadow: var(--glass-shadow); }
+      .bgs-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+      .bgs-swatch { position: relative; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+      .bgs-swatch i { position: absolute; inset: 4px; border-radius: 50%; background: var(--fd); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.35), var(--glass-shadow); transition: transform 0.2s var(--ease); }
+      .bgs-pick[data-mode="light"] .bgs-swatch i { background: var(--fl); }
+      .bgs-swatch[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ink); }
+      .bgs-swatch:active i { transform: scale(0.94); }
+      @media (prefers-reduced-motion: reduce) { .bgs-swatch i, .bgs-mode button { transition: none; } }
+      @media (min-width: 820px) {
+        .bgs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; }
+        .bgs-phone { margin: 0 auto; }
+      }
+
       .lang-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 999px; }
       .lang-link:hover { color: var(--ink); }
       .share-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 640px; }

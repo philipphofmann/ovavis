@@ -24,6 +24,7 @@ export interface Dict {
   switchTo: { label: string; path: string; hreflang: Lang };
   hero: { icon: string; pre: string; grad: string; lede: string; install: string; note: string };
   privacy: { pre: string; grad: string; lede: string; items: Item[] };
+  bgSec: { h: string; lede: string; bgLabel: string; modeLabel: string; light: string; dark: string; names: string[]; alt: string };
   share: { h: string; lede: string; note: string; phones: Phone[] };
   features: { h: string; lede: string; phones: Phone[]; items: Item[]; noticeStrong: string; notice: string };
   switchSec: { pre: string; grad: string; lede: string; apps: SwitchApp[]; note: string };
@@ -61,7 +62,7 @@ const en: Dict = {
     lede: 'Cycle data is some of the most personal data there is. Ovavis keeps it in one place, on your phone.',
     items: [
       { t: 'No account', d: 'Open the app and start. It asks for no sign-up and no email.' },
-      { t: 'No server', d: 'The app makes no network requests after it loads. A Content Security Policy allows connections only to its own address.' },
+      { t: 'No server', d: 'After you install it, the app only checks its own address for updates. A Content Security Policy allows connections only to that address.' },
       { t: 'Encrypted on the device', d: 'Your data sits in IndexedDB, encrypted with WebCrypto. A passphrase or a passkey locks it.' },
       { t: 'Backups you hold', d: 'You export a backup file and keep it where you want. Backups can be encrypted.' },
     ],
@@ -89,6 +90,16 @@ const en: Dict = {
     ],
     noticeStrong: 'Predictions are estimates.',
     notice: 'Ovavis is not birth control. Do not use it to avoid pregnancy.',
+  },
+  bgSec: {
+    h: "A background for every mood",
+    lede: "Pick one of six backgrounds, then choose light or dark mode to match your mood. Ovavis can also follow your phone setting.",
+    bgLabel: "Background",
+    modeLabel: "Appearance",
+    light: "Light",
+    dark: "Dark",
+    names: ["Aurora","Rosé","Mint","Iris","Dusk","Night"],
+    alt: "The Today screen on the {bg} background in {mode} mode",
   },
   share: {
     h: "Share with your partner, privately",
@@ -166,7 +177,7 @@ const en: Dict = {
   faq: {
     h: 'Questions',
     items: [
-      { q: 'Does Ovavis send my data anywhere?', a: 'No. All data stays on your phone. The app has no account and no server. It makes no network requests after it loads.' },
+      { q: 'Does Ovavis send my data anywhere?', a: 'No. All data stays on your phone. The app has no account and no server. After you install it, the app only checks its own address for updates and sends no data with it.' },
       { q: 'What happens if I lose my phone?', a: 'Your phone holds the only copy. Export a backup in You now and then and store the file somewhere safe. You can import it on a new phone.' },
       { q: 'Can I use Ovavis as birth control?', a: 'No. Predictions are estimates. Ovavis cannot prevent pregnancy.' },
       { q: 'Can I bring my data from another app?', a: 'Yes. Ovavis imports files from Clue, Flo, drip and Mensinator.', href: '#switch', link: 'See how to export from each app.' },
@@ -212,7 +223,7 @@ const de: Dict = {
     lede: 'Zyklusdaten gehören zu den persönlichsten Daten überhaupt. Ovavis bewahrt sie an einem einzigen Ort auf, auf deinem Handy.',
     items: [
       { t: 'Kein Konto', d: 'Öffne die App und leg los. Sie verlangt weder eine Anmeldung noch eine E-Mail-Adresse.' },
-      { t: 'Kein Server', d: 'Nach dem Laden stellt die App keine Netzwerkanfragen. Eine Content Security Policy erlaubt Verbindungen nur zur eigenen Adresse.' },
+      { t: 'Kein Server', d: 'Nach dem Installieren fragt die App nur noch bei ihrer eigenen Adresse nach Updates. Eine Content Security Policy erlaubt Verbindungen nur zu dieser Adresse.' },
       { t: 'Verschlüsselt auf dem Gerät', d: 'Deine Daten liegen in IndexedDB und sind mit WebCrypto verschlüsselt. Eine Passphrase oder ein Passkey sperrt sie.' },
       { t: 'Backups in deiner Hand', d: 'Du exportierst eine Backup-Datei und legst sie ab, wo du möchtest. Backups lassen sich verschlüsseln.' },
     ],
@@ -240,6 +251,16 @@ const de: Dict = {
     ],
     noticeStrong: 'Die Vorhersagen sind Schätzungen.',
     notice: 'Ovavis ist kein Verhütungsmittel. Nutze es nicht, um eine Schwangerschaft zu vermeiden.',
+  },
+  bgSec: {
+    h: "Ein Hintergrund für jede Stimmung",
+    lede: "Wähle einen von sechs Hintergründen und stelle Hell oder Dunkel passend zu deiner Stimmung ein. Ovavis kann auch der Einstellung deines Handys folgen.",
+    bgLabel: "Hintergrund",
+    modeLabel: "Darstellung",
+    light: "Hell",
+    dark: "Dunkel",
+    names: ["Aurora","Rosé","Minze","Iris","Abend","Nacht"],
+    alt: "Die Ansicht Heute mit dem Hintergrund {bg} im Modus {mode}",
   },
   share: {
     h: "Mit Partner:in teilen, ganz privat",
@@ -317,7 +338,7 @@ const de: Dict = {
   faq: {
     h: 'Fragen',
     items: [
-      { q: 'Schickt Ovavis meine Daten irgendwohin?', a: 'Nein. Alle Daten bleiben auf deinem Handy. Die App hat kein Konto und keinen Server. Nach dem Laden stellt sie keine Netzwerkanfragen.' },
+      { q: 'Schickt Ovavis meine Daten irgendwohin?', a: 'Nein. Alle Daten bleiben auf deinem Handy. Die App hat kein Konto und keinen Server. Nach dem Installieren fragt sie nur noch bei ihrer eigenen Adresse nach Updates und schickt dabei keine Daten mit.' },
       { q: 'Was passiert, wenn ich mein Handy verliere?', a: 'Dein Handy hält die einzige Kopie. Exportiere ab und zu im Tab Du ein Backup und bewahre die Datei sicher auf. Auf einem neuen Handy kannst du sie importieren.' },
       { q: 'Kann ich mit Ovavis verhüten?', a: 'Nein. Die Vorhersagen sind Schätzungen. Ovavis kann eine Schwangerschaft nicht verhindern.' },
       { q: 'Kann ich meine Daten aus einer anderen App mitnehmen?', a: 'Ja. Ovavis importiert Dateien aus Clue, Flo, drip und Mensinator.', href: '#switch', link: 'So exportierst du aus jeder App.' },
