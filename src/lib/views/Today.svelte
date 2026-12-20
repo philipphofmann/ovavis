@@ -16,6 +16,7 @@
   import { forecast, forecastLabel } from "../forecast/forecast";
   import { chanceOf, chanceWord, periodLine } from "../home/lines";
   import PhaseExplainer from "../phases/PhaseExplainer.svelte";
+  import PartnerSheet from "../share/PartnerSheet.svelte";
   import { explainerFor } from "../phases/explain";
   import { topicsOfTags } from "../tips/tips";
 
@@ -28,6 +29,8 @@
   let explaining = $state(false);
   /** True while the tips sheet from the home card is open. */
   let tipsOpen = $state(false);
+  /** True while the partner share sheet is open. */
+  let sharing = $state(false);
   const pregnant = $derived(app.settings.mode === "pregnancy" && !!app.extra("pregnancy"));
   const isToday = $derived(selected === app.today);
   const future = $derived(selected > app.today);
@@ -171,18 +174,22 @@
     {:else}
       <p class="empty">{t("Nothing logged")}</p>
     {/if}
-    {#if !pregnant && explainerFor(info.phase)}<button class="about" onclick={() => (explaining = true)} aria-haspopup="dialog">{t("About this phase")}</button>{/if}
+    {#if !pregnant && !isToday && explainerFor(info.phase)}<button class="about" onclick={() => (explaining = true)} aria-haspopup="dialog">{t("About this phase")}</button>{/if}
     <button class="log" onclick={() => (app.editing = selected)}>{buttonText}</button>
   {/if}
   </div>
 </Glass>
 </div>
 
-{#if tipTopics.length}
-  <Glass class="tipcard" pad="0">
-    <button class="tips" onclick={() => (tipsOpen = true)} aria-haspopup="dialog"><i></i>{t("Ideas for how you feel today")}</button>
-  </Glass>
+{#if !pregnant && isToday && explainerFor(info.phase)}
+  <div class="actions">
+    <button class="pill" onclick={() => (tipTopics.length ? (tipsOpen = true) : (explaining = true))} aria-haspopup="dialog">
+      <i style:background={PHASE_COLOR[info.phase]}></i>{app.settings.showTips ? t("Tips for today") : t("About this phase")}
+    </button>
+    <button class="pill" onclick={() => (sharing = true)} aria-haspopup="dialog"><i class="share"></i>{t("Share with partner")}</button>
+  </div>
 {/if}
+{#if sharing}<PartnerSheet onclose={() => (sharing = false)} />{/if}
 
 {#if explaining && !pregnant}<PhaseExplainer phase={info.phase} onclose={() => (explaining = false)} />{/if}
 {#if tipsOpen && tipTopics.length}<PhaseExplainer phase={info.phase} topics={tipTopics} onclose={() => (tipsOpen = false)} />{/if}
@@ -255,12 +262,17 @@
     border: 1px solid var(--glass-edge); background: var(--glass-fill-strong); color: var(--text);
   }
   .log:active { transform: scale(0.98); }
-  :global(.tipcard) { margin: 0 0 14px; }
-  .tips {
-    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: inherit;
-    background: none; color: var(--text-2); font-size: 14px; font-weight: 540; text-align: left; cursor: pointer;
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 14px; }
+  .pill {
+    display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+    border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
+    -webkit-backdrop-filter: blur(var(--blur)); backdrop-filter: blur(var(--blur));
+    font-size: 14px; font-weight: 540; color: var(--text); cursor: pointer;
   }
-  .tips i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--apricot)); }
+  .pill:active { transform: scale(0.97); }
+  .pill i { flex: none; width: 6px; height: 6px; border-radius: 50%; }
+  .pill i.share { background: var(--bloom); }
+  @media (prefers-reduced-motion: reduce) { .pill:active { transform: none; } }
   .cards { display: grid; gap: 14px; margin-bottom: 14px; }
   .cards:empty { display: none; }
   .nudge {
