@@ -41,5 +41,13 @@ export const CATEGORY_ICONS: Record<string, string[]> = {
   urine: ["M7 3.5h10", "M8 3.5l.8 15.5a1.5 1.5 0 0 0 1.5 1.5h3.4a1.5 1.5 0 0 0 1.5-1.5L16 3.5", "M8.4 11h7.2"],
 };
 
+/** Tab icons by tab id. They match the tab bar. */
+export const TAB_ICONS: Record<string, string> = {
+  today: "M12 3a9 9 0 1 0 9 9M12 7v5l3 2",
+  calendar: "M4 7h16M4 7v12h16V7M8 3v4M16 3v4M8 12h2M14 12h2M8 16h2",
+  insights: "M4 20V10M10 20V4M16 20v-7M22 20H2",
+  settings: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1.5-4 4.5-6 8-6s6.5 2 8 6",
+};
+
 /** Fallback for custom categories. */
 export const DEFAULT_ICON: string[] = ["M12 5v14M5 12h14"];

@@ -24,6 +24,7 @@
   import NotifySection from "../notify/NotifySection.svelte";
   import TrackingSection from "../settings/TrackingSection.svelte";
   import BackgroundPicker from "../settings/BackgroundPicker.svelte";
+  import TourSheet from "../onboarding/TourSheet.svelte";
   import { THEMES, parseTheme } from "../ui/theme";
 
   const MIN_PASS = 8;
@@ -41,6 +42,7 @@
   let persistMsg = $state("");
   let wipeOpen = $state(false);
   let testMsg = $state("");
+  let tourOpen = $state(false);
   let wipeText = $state("");
   let wiping = $state(false);
 
@@ -388,6 +390,10 @@
           <span class="txt"><span class="l">{t("Show fertility")}</span><span class="h">{t("Fertile window and ovulation on Today and Calendar")}</span></span>
           <input type="checkbox" role="switch" checked={s.showFertility} onchange={(e) => app.updateSettings({ showFertility: e.currentTarget.checked })} />
         </label>
+        <label class="switch">
+          <span class="txt"><span class="l">{t("Show tips")}</span><span class="h">{t("Self-care and communication tips for each phase")}</span></span>
+          <input type="checkbox" role="switch" checked={s.showTips} onchange={(e) => app.updateSettings({ showTips: e.currentTarget.checked })} />
+        </label>
         <Stepper label={t("Period reminder")} hint={t("Days before the predicted start")} value={s.reminderLeadDays} min={0} max={7} unit={s.reminderLeadDays === 1 ? t("day") : t("days")} onchange={(v) => app.updateSettings({ reminderLeadDays: v })} />
         <Stepper label={t("Backup reminder")} hint={t("Days after the last backup")} value={s.backupNudgeDays} min={7} max={180} step={7} unit={t("days")} onchange={(v) => app.updateSettings({ backupNudgeDays: v })} />
       </div>
@@ -437,6 +443,7 @@
         <p class="name"><span class="display">{APP_NAME}</span> <span class="s-hint">{t("Version {version}, build {build}", { version: APP_VERSION, build: typeof __BUILD__ === "string" ? __BUILD__ : "dev" })}</span></p>
         <p class="s-hint">{t("This app makes no network requests. Your data stays on this device.")}</p>
         <p class="s-hint">{t("Predictions are estimates. They are not birth control.")}</p>
+        <button class="s-btn block" onclick={() => (tourOpen = true)}>{t("Show the app tour")}</button>
         {#if TEST_HOST}
           <button class="s-btn block" onclick={async () => { await app.addTestData(demoEntries()); testMsg = t("Test data added. Days you logged yourself stay."); }}>{t("Add test data")}</button>
           {#if testMsg}<p class="s-ok" role="status">{testMsg}</p>{/if}
@@ -445,6 +452,8 @@
     </Glass>
   </section>
 </div>
+
+{#if tourOpen}<TourSheet onclose={() => (tourOpen = false)} />{/if}
 
 <style>
   header { margin: -2px 2px 18px; }

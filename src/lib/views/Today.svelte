@@ -17,6 +17,7 @@
   import { chanceOf, chanceWord, periodLine } from "../home/lines";
   import PhaseExplainer from "../phases/PhaseExplainer.svelte";
   import { explainerFor } from "../phases/explain";
+  import { topicsOfTags } from "../tips/tips";
 
   /** The day the screen shows. It starts at today. */
   let selected = $state<ISODate>(app.today);
@@ -25,6 +26,8 @@
   const week = $derived(Array.from({ length: 7 }, (_, i) => addDays(stripStart, i)));
   /** True while the phase explainer sheet is open. */
   let explaining = $state(false);
+  /** True while the tips sheet from the home card is open. */
+  let tipsOpen = $state(false);
   const pregnant = $derived(app.settings.mode === "pregnancy" && !!app.extra("pregnancy"));
   const isToday = $derived(selected === app.today);
   const future = $derived(selected > app.today);
@@ -81,6 +84,8 @@
 
   const shownTags = $derived(entry ? entry.tags.slice(0, 6) : []);
   const moreTags = $derived(entry ? Math.max(0, entry.tags.length - shownTags.length) : 0);
+  // Tips card. It shows when today has a mood or pain tag that has tips.
+  const tipTopics = $derived(app.settings.showTips && !pregnant && isToday && entry ? topicsOfTags(entry.tags) : []);
   const buttonText = $derived(
     isToday ? (entry ? t("Edit today") : t("Log today")) : entry ? t("Edit day") : t("Log this day"),
   );
@@ -173,7 +178,14 @@
 </Glass>
 </div>
 
+{#if tipTopics.length}
+  <Glass class="tipcard" pad="0">
+    <button class="tips" onclick={() => (tipsOpen = true)} aria-haspopup="dialog"><i></i>{t("Ideas for how you feel today")}</button>
+  </Glass>
+{/if}
+
 {#if explaining && !pregnant}<PhaseExplainer phase={info.phase} onclose={() => (explaining = false)} />{/if}
+{#if tipsOpen && tipTopics.length}<PhaseExplainer phase={info.phase} topics={tipTopics} onclose={() => (tipsOpen = false)} />{/if}
 
 {#if banner}
   <button class="nudge" class:period={banner.kind === "period"} onclick={() => banner.kind === "backup" ? app.openYou("backup") : (app.editing = app.today)}><i></i>{banner.text}</button>
@@ -243,6 +255,12 @@
     border: 1px solid var(--glass-edge); background: var(--glass-fill-strong); color: var(--text);
   }
   .log:active { transform: scale(0.98); }
+  :global(.tipcard) { margin: 0 0 14px; }
+  .tips {
+    display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 16px; border: 0; border-radius: inherit;
+    background: none; color: var(--text-2); font-size: 14px; font-weight: 540; text-align: left; cursor: pointer;
+  }
+  .tips i { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--c, var(--apricot)); }
   .cards { display: grid; gap: 14px; margin-bottom: 14px; }
   .cards:empty { display: none; }
   .nudge {

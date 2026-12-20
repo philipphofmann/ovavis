@@ -30,6 +30,8 @@ export interface Settings {
   backupNudgeDays: number;
   lastExportAt?: number;
   theme: "auto" | "light" | "dark";
+  /** Show phase tips in the phase sheet and on the home screen. */
+  showTips: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -40,6 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showFertility: true,
   backupNudgeDays: 30,
   theme: "auto",
+  showTips: true,
 };
 
 export interface CustomTag {

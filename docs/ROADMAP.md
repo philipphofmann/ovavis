@@ -25,6 +25,9 @@ Features from Clue and other trackers that Ovavis could add. Update the status w
 | Pregnancy week by week | Weeks 4 to 40 with size, development and common experiences. On test.ovavis.com first. |
 | Everything you track | Overview of tags per category in Insights. On test.ovavis.com first. |
 | More optional categories | Sleep duration, supplements, vulva and vagina, urine. On test.ovavis.com first. |
+| Phase tips | Sentences to tell others at three levels of disclosure, and self-care tips with a DOI source each. A home card shows them after mood or cramp logs. The texts need a professional review. On test.ovavis.com first. |
+| Longer onboarding | Choose what to track and a short tour of the tabs. The tour can be opened again in You. On test.ovavis.com first. |
+| More skin tags | Redness, blackheads, sensitive skin, chin or jaw. Skin breakout has an intensity. On test.ovavis.com first. |
 
 ## Next
 
@@ -36,6 +39,8 @@ Features from Clue and other trackers that Ovavis could add. Update the status w
 
 | Feature | Notes |
 |---|---|
+| Skin photo diary | Photos stay in the encrypted vault. Compare two days side by side. The app does no analysis. Discussed on 2026-12-20. |
+| Skin redness trend from photos | Experiment only. Face landmarks pick cheek, forehead and chin, and plain canvas math measures redness as CIELAB a*. Phone white balance and light shift the value more than the cycle does, so it can only show a rough personal trend. The CSP blocks WebAssembly, so MediaPipe and ONNX Runtime Web cannot run in the app. No small, openly licensed acne detector is known. Words like "acne severity" or "detect" could make the app a medical device under the EU MDR. |
 
 ## Not possible or not planned
 

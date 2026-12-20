@@ -1,6 +1,7 @@
 <!--
   Explainer sheet for one cycle phase. Closes with the button, a tap on the backdrop or Escape.
   Props: phase is the phase to explain, onclose is called once on close.
+  topics, when set, makes the sheet show only tips for those topics, for the card on the home screen.
 -->
 <script lang="ts">
   import { onMount } from "svelte";
@@ -9,9 +10,15 @@
   import { PHASE_COLOR } from "../ui/phase";
   import type { Phase } from "../core/cycles";
   import { explainerFor } from "./explain";
+  import { app } from "../state/app.svelte";
+  import TipsSections from "../tips/TipsSections.svelte";
+  import { tipsFor, type TipTopic } from "../tips/tips";
 
-  let { phase, onclose }: { phase: Phase; onclose: () => void } = $props();
+  let { phase, onclose, topics }: { phase: Phase; onclose: () => void; topics?: TipTopic[] } = $props();
   const ex = $derived(explainerFor(phase));
+  const tipsOn = $derived(app.settings.showTips);
+  const tips = $derived(tipsOn ? tipsFor(phase, topics ?? []) : { comm: [], care: [] });
+  const heading = $derived(topics ? "Tips for today" : ex?.title ?? "");
   let sheet: HTMLDivElement | undefined = $state();
   let open = $state(false);
 
@@ -21,7 +28,7 @@
       e.stopPropagation();
       onclose();
     } else if (e.key === "Tab" && sheet) {
-      const els = [...sheet.querySelectorAll<HTMLElement>("button")];
+      const els = [...sheet.querySelectorAll<HTMLElement>("button, a[href]")];
       if (!els.length) return;
       const first = els[0], last = els[els.length - 1], a = document.activeElement;
       if (!sheet.contains(a)) { e.preventDefault(); first.focus(); }
@@ -42,22 +49,25 @@
   });
 </script>
 
-{#if ex}
+{#if topics ? tipsOn : ex}
   <div class="backdrop" class:open onpointerdown={onclose} role="presentation"></div>
-  <div class="sheet" class:open bind:this={sheet} role="dialog" aria-modal="true" aria-label={t(ex.title)} tabindex="-1" style:--c={PHASE_COLOR[phase]}>
+  <div class="sheet" class:open bind:this={sheet} role="dialog" aria-modal="true" aria-label={t(heading)} tabindex="-1" style:--c={PHASE_COLOR[phase]}>
     <Glass strong radius="var(--r-l) var(--r-l) 0 0" pad="0">
       <div class="field" aria-hidden="true"></div>
       <div class="col">
         <div class="top">
-          <h2 class="display"><i></i>{t(ex.title)}</h2>
+          <h2 class="display"><i></i>{t(heading)}</h2>
           <button class="close" onclick={onclose} aria-label={t("Close")}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
         <div class="scroll">
-          <p class="lead">{ex.body.map((s) => t(s)).join(" ")}</p>
-          <h3>{t("What many people notice")}</h3>
-          <ul>{#each ex.experiences as s}<li>{t(s)}</li>{/each}</ul>
+          {#if !topics && ex}
+            <p class="lead">{ex.body.map((s) => t(s)).join(" ")}</p>
+            <h3>{t("What many people notice")}</h3>
+            <ul>{#each ex.experiences as s}<li>{t(s)}</li>{/each}</ul>
+          {/if}
+          <TipsSections {tips} />
           <p class="note">{t("Every body and every cycle is different. This is general information and no medical advice.")}</p>
         </div>
       </div>

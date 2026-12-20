@@ -3,5 +3,6 @@ import { core } from "./core";
 import { insights } from "./insights";
 import { settings } from "./settings";
 import { log } from "./log";
+import { tips } from "./tips";
 
-export const de: Record<string, string> = { ...core, ...insights, ...settings, ...log };
+export const de: Record<string, string> = { ...core, ...insights, ...settings, ...log, ...tips };

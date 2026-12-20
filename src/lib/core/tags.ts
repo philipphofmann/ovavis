@@ -32,8 +32,8 @@ export const CATEGORIES: Category[] = [
   { id: "products", label: "Period products", optional: true, tags: mk("products", { tampon: "Tampon", pad: "Pad", cup: "Cup", underwear: "Period underwear", liner: "Liner" }) },
   // body.acne keeps its stored id. Only its place in the sheet moved.
   { id: "skin", label: "Skin", optional: true, tags: [
-    ...mk("skin", { good: "Good skin", oily: "Oily", dry: "Dry" }),
-    { id: "body.acne", label: "Skin breakout" },
+    ...mk("skin", { good: "Good skin", oily: "Oily", dry: "Dry", sensitive: "Sensitive skin", redness: "Redness", blackheads: "Blackheads", chin_jaw: "Chin or jaw breakout" }),
+    { id: "body.acne", label: "Skin breakout", scaled: true },
   ] },
   { id: "mind", label: "Mind", optional: true, tags: mk("mind", { focused: "Focused", distracted: "Distracted", stressed: "Stressed out", motivated: "Motivated" }) },
   { id: "ailment", label: "Ailment", optional: true, tags: mk("ailment", { cold: "Cold", allergy: "Allergy", fever: "Fever", injury: "Injury" }) },

@@ -1,6 +1,7 @@
 /** German strings for the settings area. Keys are the exact English text. */
 export const settings: Record<string, string> = {
   // Birth control other than the pill.
+  "Show the app tour": "Rundgang durch die App ansehen",
   "Birth control": "Verhütung",
   "Hormonal IUD": "Hormonspirale",
   "Copper IUD": "Kupferspirale",
@@ -167,6 +168,8 @@ export const settings: Record<string, string> = {
   "day": "Tag",
   "Period length": "Periodenlänge",
   "Show fertility": "Fruchtbarkeit zeigen",
+  "Show tips": "Tipps zeigen",
+  "Self-care and communication tips for each phase": "Tipps zur Selbstfürsorge und zum Reden für jede Phase",
   "Fertile window and ovulation on Today and Calendar": "Fruchtbares Fenster und Eisprung unter Heute und Kalender",
   "Period reminder": "Erinnerung an die Periode",
   "Days before the predicted start": "Tage vor dem vorhergesagten Beginn",

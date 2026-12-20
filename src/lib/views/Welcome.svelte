@@ -9,6 +9,9 @@
   import { TEST_HOST } from "../settings/env";
   import { demoEntries } from "../demo";
   import ImportGuide from "../import/ImportGuide.svelte";
+  import TrackingPicker from "../onboarding/TrackingPicker.svelte";
+  import Tour from "../onboarding/Tour.svelte";
+  import { hiddenCategoryIds } from "../core/tags";
   import type { ForeignImport } from "../import/index";
 
   const MIN_PASS = 8;
@@ -23,16 +26,37 @@
   let busy = $state(false);
   let showImport = $state(false);
   let imported = $state<ForeignImport | null>(null);
+  let hidden = $state<string[]>(hiddenCategoryIds(undefined));
+  let touched = $state(false);
 
-  const titles = $derived([t("Your cycle stays with you"), t("Lock it if you like"), t("Where are you in your cycle")]);
+  /** An import brings its own last period, so that path skips the cycle step. */
+  const steps = $derived(imported ? ["intro", "pass", "track", "tour"] : ["intro", "pass", "cycle", "track", "tour"]);
+  const id = $derived(steps[step]);
+  const TITLES: Record<string, string> = {
+    intro: "Your cycle stays with you",
+    pass: "Lock it if you like",
+    cycle: "Where are you in your cycle",
+    track: "What do you want to track",
+    tour: "A quick look around",
+  };
+
+  function cycleError(): string {
+    const len = cycleLen === "" ? null : Number(cycleLen);
+    if (len !== null && (!Number.isInteger(len) || len < 20 || len > 45)) return t("Enter a cycle length between 20 and 45 days.");
+    if (lastStart && (lastStart > now || diffDays(lastStart, now) > 365)) return t("Pick a day within the last year.");
+    return "";
+  }
 
   function next() {
     error = "";
-    if (step === 1 && pass) {
+    if (id === "pass" && pass) {
       if (pass.length < MIN_PASS) return void (error = t("Use at least {n} characters.", { n: MIN_PASS }));
       if (pass !== pass2) return void (error = t("The two passphrases differ."));
     }
-    if (step === 1 && imported) return void finish();
+    if (id === "cycle") {
+      const e = cycleError();
+      if (e) return void (error = e);
+    }
     step += 1;
   }
 
@@ -51,15 +75,16 @@
 
   async function finish() {
     error = "";
+    const bad = imported ? "" : cycleError();
+    if (bad) { step = steps.indexOf("cycle"); return void (error = bad); }
     const len = cycleLen === "" ? null : Number(cycleLen);
-    if (len !== null && (!Number.isInteger(len) || len < 20 || len > 45)) return void (error = t("Enter a cycle length between 20 and 45 days."));
-    if (lastStart && (lastStart > now || diffDays(lastStart, now) > 365)) return void (error = t("Pick a day within the last year."));
     busy = true;
     try {
       await app.create(pass || undefined);
       if (imported) await app.importData({ days: imported.data.days, customTags: imported.data.customTags, settings: app.snapshot().settings }, "merge");
+      if (touched) await app.setExtra("hiddenCategories", hidden);
       if (len !== null) await app.updateSettings({ defaultCycleLength: len });
-      if (lastStart) {
+      if (lastStart && !imported) {
         const n = app.settings.defaultPeriodLength;
         for (let i = 0; i < n; i++) {
           const d = addDays(lastStart, i);
@@ -77,16 +102,16 @@
 <div class="wrap">
   <header>
     <span class="brand">{APP_NAME}</span>
-    <ol class="dots" aria-label={t("Step {n} of 3", { n: step + 1 })}>
-      {#each [0, 1, 2] as i}<li class:on={i === step} class:past={i < step}></li>{/each}
+    <ol class="dots" aria-label={t("Step {n} of {total}", { n: step + 1, total: steps.length })}>
+      {#each steps as _, i}<li class:on={i === step} class:past={i < step}></li>{/each}
     </ol>
   </header>
 
   {#key step}
     <section class="step">
-      <h1 class="display">{titles[step]}</h1>
+      <h1 class="display">{t(TITLES[id])}</h1>
 
-      {#if step === 0}
+      {#if id === "intro"}
         <Glass pad="20px">
           <p class="lead">{t("Everything you log stays on this phone. The app sends nothing anywhere.")}</p>
           <ul>
@@ -97,7 +122,7 @@
         </Glass>
         <InstallHint />
         {#if showImport}<Glass pad="16px"><ImportGuide onimport={importFrom} /></Glass>{/if}
-      {:else if step === 1}
+      {:else if id === "pass"}
         {#if imported}
           <p class="s-ok" role="status">{imported.data.days.length === 1 ? t("1 day from {app} is ready. The app saves it when you continue.", { app: imported.source }) : t("{n} days from {app} are ready. The app saves them when you continue.", { n: imported.data.days.length, app: imported.source })}</p>
         {/if}
@@ -116,6 +141,13 @@
         <Glass class="warn">
           <p><strong>{t("Nobody can recover a lost passphrase.")}</strong> {t("The app has no reset and no copy of it. If you forget it, your data is gone.")}</p>
         </Glass>
+      {:else if id === "track"}
+        <Glass>
+          <p class="lead">{t("Pick what shows up when you log a day. You can change this any time in You.")}</p>
+          <TrackingPicker bind:hidden onchange={() => (touched = true)} />
+        </Glass>
+      {:else if id === "tour"}
+        <Glass><Tour /></Glass>
       {:else}
         <Glass>
           <p class="lead">{t("Both answers are optional. They give the first predictions a start.")}</p>
@@ -133,15 +165,16 @@
   {/key}
 
   <footer>
-    {#if step < 2}
+    {#if id !== "tour"}
       <button class="s-btn primary block" disabled={busy} onclick={next}>
-        {step === 1 ? (pass ? t("Set passphrase and continue") : t("Continue without passphrase")) : t("Continue")}
+        {id === "pass" ? (pass ? t("Set passphrase and continue") : t("Continue without passphrase")) : t("Continue")}
       </button>
+      {#if id === "track"}<button class="s-btn quiet block" disabled={busy} onclick={finish}>{t("Skip the tour")}</button>{/if}
     {:else}
       <button class="s-btn primary block" disabled={busy} onclick={finish}>{busy ? t("Preparing") : t("Start tracking")}</button>
     {/if}
-    {#if step === 0 && !showImport}<button class="s-btn quiet block" disabled={busy} onclick={() => (showImport = true)}>{t("Import from another app")}</button>{/if}
-    {#if step === 0 && TEST_HOST}<button class="s-btn block" disabled={busy} onclick={startWithTestData}>{t("Start with test data")}</button>{/if}
+    {#if id === "intro" && !showImport}<button class="s-btn quiet block" disabled={busy} onclick={() => (showImport = true)}>{t("Import from another app")}</button>{/if}
+    {#if id === "intro" && TEST_HOST}<button class="s-btn block" disabled={busy} onclick={startWithTestData}>{t("Start with test data")}</button>{/if}
     {#if step > 0}<button class="s-btn quiet block" disabled={busy} onclick={() => { error = ""; step -= 1; }}>{t("Back")}</button>{/if}
   </footer>
 </div>
@@ -154,11 +187,12 @@
   header { display: flex; align-items: center; justify-content: space-between; }
   .brand { font-weight: 650; color: var(--text-2); letter-spacing: 0.01em; }
   .dots { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .dots li { width: 28px; height: 6px; border-radius: 3px; background: rgba(var(--wh), 0.18); transition: background 0.3s; }
+  .dots li { width: 22px; height: 6px; border-radius: 3px; background: rgba(var(--wh), 0.18); transition: background 0.3s; }
   .dots li.past { background: var(--iris); }
   .dots li.on { background: var(--bloom-soft); }
   .step { display: grid; gap: 16px; align-content: start; flex: 1; animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) { .step { animation: none; } .dots li { transition: none; } }
   h1 { margin: 12px 0 4px; font-size: 32px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
   .lead { margin: 0 0 12px; font-size: 17px; }
   ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--text-2); }
