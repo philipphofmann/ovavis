@@ -93,6 +93,11 @@ export const released: Release[] = [
     date: '2026-12-20',
     items: [
       {
+        en: { t: 'Skin tracking on by default', d: 'New users see the skin category in the log sheet. You can turn it off during setup or under You.' },
+        de: { t: 'Haut standardmäßig dabei', d: 'Neue Nutzerinnen und Nutzer sehen die Kategorie Haut beim Eintragen. Du kannst sie bei der Einrichtung oder unter Du ausschalten.' },
+        es: { t: 'Piel activada por defecto', d: 'Quienes empiezan ven la categoría Piel al registrar. Puedes desactivarla durante la configuración o en Tú.' },
+      },
+      {
         en: { t: 'Quieter backup reminder', d: 'The backup hint left Today. A dot on You shows when a backup is due, and with reminders on, a notification asks about once a month. Notifications show the Ovavis logo in the status bar.' },
         de: { t: 'Leiserer Backup-Hinweis', d: 'Der Backup-Hinweis ist nicht mehr auf Heute. Ein Punkt auf Du zeigt, wann ein Backup fällig ist, und mit Erinnerungen fragt etwa einmal im Monat eine Mitteilung. Mitteilungen zeigen das Ovavis-Logo in der Statusleiste.' },
         es: { t: 'Aviso de copia de seguridad más discreto', d: 'El aviso de copia de seguridad ya no aparece en Hoy. Un punto en Tú indica cuándo toca hacer una copia y, con los recordatorios activados, una notificación te lo recuerda más o menos una vez al mes. Las notificaciones muestran el logotipo de Ovavis en la barra de estado.' },

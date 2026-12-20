@@ -31,7 +31,7 @@ export const CATEGORIES: Category[] = [
   { id: "peri", label: "Perimenopause", modes: ["perimenopause"], tags: mk("peri", { brain_fog: "Brain fog", dryness: "Dryness", palpitations: "Palpitations", memory: "Memory lapses", chills: "Chills" }) },
   { id: "products", label: "Period products", optional: true, tags: mk("products", { tampon: "Tampon", pad: "Pad", cup: "Cup", underwear: "Period underwear", liner: "Liner" }) },
   // body.acne keeps its stored id. Only its place in the sheet moved.
-  { id: "skin", label: "Skin", optional: true, tags: [
+  { id: "skin", label: "Skin", tags: [
     ...mk("skin", { good: "Good skin", oily: "Oily", dry: "Dry", sensitive: "Sensitive skin", redness: "Redness", blackheads: "Blackheads", chin_jaw: "Chin or jaw breakout" }),
     { id: "body.acne", label: "Skin breakout", scaled: true },
   ] },

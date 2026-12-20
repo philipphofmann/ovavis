@@ -17,7 +17,7 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 
 - A log sheet for each day with flow levels none, spotting, light, medium and heavy.
 - Tags in categories with their own line icons. The default categories are pain, mood, energy, sleep, body, digestion, discharge, sex and drive, tests, pills and meds, activity and perimenopause.
-- Optional categories are period products, skin, mind, ailment, sleep duration, supplements, vulva and vagina, and urine. They are hidden until you turn them on.
+- Skin is on by default. Optional categories are period products, mind, ailment, sleep duration, supplements, vulva and vagina, and urine. They are hidden until you turn them on.
 - Intensity of mild, moderate or severe for pain and some body symptoms. The intensity is stored for each tag.
 - Custom tags. Add tag in a category creates your own.
 - Basal body temperature in °C and a free text note for each day.
