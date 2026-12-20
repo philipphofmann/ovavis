@@ -1,0 +1,62 @@
+/** German strings for sharing with a partner. Keys are the exact English text. */
+export const partner: Record<string, string> = {
+  // Sheet
+  "Share with partner": "Mit Partner:in teilen",
+  "Only what you choose goes into the message. The link keeps it after the # mark, which browsers do not send to any server.":
+    "In die Nachricht kommt nur, was du auswählst. Der Link legt es hinter dem #-Zeichen ab, und Browser schicken diesen Teil an keinen Server.",
+  "What to include": "Was enthalten sein soll",
+  "Phase": "Phase",
+  "Days until your period": "Tage bis zur Periode",
+  "Cycle day": "Zyklustag",
+  "Show fertile window and ovulation": "Fruchtbares Fenster und Eisprung zeigen",
+  "Off by default. Without it, the message says follicular phase on these days.": "Standardmäßig aus. Ohne diese Option steht an diesen Tagen Follikelphase in der Nachricht.",
+  "How you feel": "Wie du dich fühlst",
+  "What helps you": "Was dir hilft",
+  "Preview": "Vorschau",
+  "Choose at least one item.": "Wähle mindestens einen Punkt aus.",
+  "Share text": "Text teilen",
+  "Share image": "Bild teilen",
+  "Share link": "Link teilen",
+  "Text shared.": "Text geteilt.",
+  "Text copied.": "Text kopiert.",
+  "Link shared.": "Link geteilt.",
+  "Link copied.": "Link kopiert.",
+  "Image shared.": "Bild geteilt.",
+  "Image saved.": "Bild gespeichert.",
+  "The app could not share this.": "Die App konnte das nicht teilen.",
+  "Pick what to include. Then send it as a message, an image or a link.": "Wähle aus, was enthalten sein soll. Dann sendest du es als Nachricht, Bild oder Link.",
+
+  // Chips
+  "Sensitive": "Empfindlich", "Irritable": "Gereizt", "Anxious": "Ängstlich", "Sad": "Traurig", "Tired": "Müde",
+  "Cramps": "Krämpfe", "Headache": "Kopfschmerzen", "Bloated": "Aufgebläht", "Happy": "Glücklich",
+  "Quiet time": "Ruhe", "Some space": "Etwas Abstand", "Company": "Gesellschaft", "A hug": "Eine Umarmung", "Something warm": "Etwas Warmes",
+  "A bit of help": "Etwas Hilfe", "Patience": "Geduld", "Fewer plans": "Weniger Pläne", "To talk": "Reden", "Snacks": "Snacks", "A walk": "Ein Spaziergang",
+
+  // Image
+  "How I feel": "Wie ich mich fühle",
+  "What helps me": "Was mir hilft",
+
+  // Message
+  "I have my period.": "Ich habe meine Periode.",
+  "I am in my follicular phase.": "Ich bin in meiner Follikelphase.",
+  "I am in my fertile window.": "Ich bin in meinem fruchtbaren Fenster.",
+  "I am probably ovulating.": "Ich habe wahrscheinlich gerade meinen Eisprung.",
+  "I am in my luteal phase.": "Ich bin in meiner Lutealphase.",
+  "My period is late.": "Meine Periode ist überfällig.",
+  "Cycle day {n}.": "Zyklustag {n}.",
+  "My period is due today.": "Meine Periode kommt voraussichtlich heute.",
+  "My period is due tomorrow.": "Meine Periode kommt voraussichtlich morgen.",
+  "My period is due in {n} days.": "Meine Periode kommt voraussichtlich in {n} Tagen.",
+  "My period is 1 day late.": "Meine Periode ist 1 Tag überfällig.",
+  "My period is {n} days late.": "Meine Periode ist {n} Tage überfällig.",
+  "{list} and {last}": "{list} und {last}",
+  "I feel {list}.": "Ich fühle mich {list}.",
+  "I have {list}.": "Ich habe {list}.",
+  "I would like {list}.": "Ich wünsche mir {list}.",
+  "sensitive": "empfindlich", "irritable": "gereizt", "anxious": "ängstlich", "sad": "traurig", "tired": "müde",
+  "bloated": "aufgebläht", "calm": "ruhig", "happy": "glücklich", "energized": "energiegeladen",
+  "cramps": "Krämpfe", "a headache": "Kopfschmerzen",
+  "a quiet evening": "einen ruhigen Abend", "some space": "etwas Abstand", "company": "Gesellschaft", "a hug": "eine Umarmung",
+  "something warm": "etwas Warmes", "a bit of help": "ein bisschen Hilfe", "some patience": "etwas Geduld", "fewer plans": "weniger Pläne",
+  "a chance to talk": "ein Gespräch", "snacks": "Snacks", "a walk together": "einen gemeinsamen Spaziergang",
+};

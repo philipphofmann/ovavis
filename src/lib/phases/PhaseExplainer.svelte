@@ -13,6 +13,7 @@
   import { app } from "../state/app.svelte";
   import TipsSections from "../tips/TipsSections.svelte";
   import { tipsFor, type TipTopic } from "../tips/tips";
+  import PartnerSheet from "../share/PartnerSheet.svelte";
 
   let { phase, onclose, topics }: { phase: Phase; onclose: () => void; topics?: TipTopic[] } = $props();
   const ex = $derived(explainerFor(phase));
@@ -21,8 +22,13 @@
   const heading = $derived(topics ? "Tips for today" : ex?.title ?? "");
   let sheet: HTMLDivElement | undefined = $state();
   let open = $state(false);
+  /** True while the partner sheet is open. It handles the keys then. */
+  let sharing = $state(false);
+  /** The partner message is about today, so the button shows only for today's phase. */
+  const canShare = $derived(!topics && phase === app.todayInfo.phase && phase !== "unknown");
 
   function key(e: KeyboardEvent) {
+    if (sharing) return;
     if (e.key === "Escape") {
       e.preventDefault();
       e.stopPropagation();
@@ -68,12 +74,14 @@
             <ul>{#each ex.experiences as s}<li>{t(s)}</li>{/each}</ul>
           {/if}
           <TipsSections {tips} />
+          {#if canShare}<button class="share" onclick={() => (sharing = true)} aria-haspopup="dialog">{t("Share with partner")}</button>{/if}
           <p class="note">{t("Every body and every cycle is different. This is general information and no medical advice.")}</p>
         </div>
       </div>
     </Glass>
   </div>
 {/if}
+{#if sharing}<PartnerSheet onclose={() => (sharing = false)} />{/if}
 
 <style>
   .backdrop { position: fixed; inset: 0; z-index: 100; background: var(--backdrop); opacity: 0; transition: opacity 0.25s ease; }
@@ -102,6 +110,11 @@
   .lead { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
   h3 { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--text-2); }
   ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; line-height: 1.45; }
+  .share {
+    min-height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 600;
+    border: 1px solid var(--glass-edge); background: var(--glass-fill-strong); color: var(--text); margin-top: 6px;
+  }
+  .share:active { transform: scale(0.97); }
   .note { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--text-3); }
   @media (prefers-reduced-motion: reduce) {
     .backdrop, .sheet { transition: none; }

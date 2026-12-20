@@ -29,7 +29,7 @@ export interface Dict {
   install: { h: string; lede: string; ios: { h: string; steps: string[] }; android: { h: string; steps: string[] }; note: string };
   openSource: { h: string; lede: string; view: string; issue: string };
   faq: { h: string; items: { q: string; a: string; href?: string; link?: string }[] };
-  footer: { tagline: string; github: string; imprint: { label: string; href: string }; privacy: { label: string; href: string } };
+  footer: { tagline: string; github: string; roadmap: { label: string; href: string }; imprint: { label: string; href: string }; privacy: { label: string; href: string } };
 }
 
 const en: Dict = {
@@ -160,6 +160,7 @@ const en: Dict = {
       { q: 'What happens if I lose my phone?', a: 'Your phone holds the only copy. Export a backup in You now and then and store the file somewhere safe. You can import it on a new phone.' },
       { q: 'Can I use Ovavis as birth control?', a: 'No. Predictions are estimates. Ovavis cannot prevent pregnancy.' },
       { q: 'Can I bring my data from another app?', a: 'Yes. Ovavis imports files from Clue, Flo, drip and Mensinator.', href: '#switch', link: 'See how to export from each app.' },
+      { q: 'Can I share how I feel with my partner?', a: 'Yes, if you want to. The app makes a text, an image or a link. You choose what goes in. The link keeps the data after the # mark. Browsers never send that part to a server, so the website never sees it. Anyone who has the link can read it, like any message you forward.' },
       { q: 'Why is it a web app?', a: 'It installs from the browser, so it needs no app store account. It runs on iPhone and Android.' },
       { q: 'Why do I need to use the Home Screen app?', a: 'Data in the browser tab and in the Home Screen app are separate. Add Ovavis to the Home Screen first and use only that copy.' },
     ],
@@ -167,6 +168,7 @@ const en: Dict = {
   footer: {
     tagline: 'A private period tracker. Predictions are estimates and are not birth control.',
     github: 'GitHub',
+    roadmap: { label: 'What is new', href: '/updates' },
     imprint: { label: 'Imprint', href: '/imprint' },
     privacy: { label: 'Privacy', href: '/privacy' },
   },
@@ -300,6 +302,7 @@ const de: Dict = {
       { q: 'Was passiert, wenn ich mein Handy verliere?', a: 'Dein Handy hält die einzige Kopie. Exportiere ab und zu im Tab Du ein Backup und bewahre die Datei sicher auf. Auf einem neuen Handy kannst du sie importieren.' },
       { q: 'Kann ich mit Ovavis verhüten?', a: 'Nein. Die Vorhersagen sind Schätzungen. Ovavis kann eine Schwangerschaft nicht verhindern.' },
       { q: 'Kann ich meine Daten aus einer anderen App mitnehmen?', a: 'Ja. Ovavis importiert Dateien aus Clue, Flo, drip und Mensinator.', href: '#switch', link: 'So exportierst du aus jeder App.' },
+      { q: 'Kann ich mit meinem Partner teilen, wie es mir geht?', a: 'Ja, wenn du das möchtest. Die App erstellt einen Text, ein Bild oder einen Link. Du wählst, was darin steht. Der Link trägt die Daten hinter dem #-Zeichen. Browser senden diesen Teil nie an einen Server, deshalb sieht die Website ihn nie. Jeder mit dem Link kann ihn lesen, wie bei jeder weitergeleiteten Nachricht.' },
       { q: 'Warum ist es eine Web-App?', a: 'Sie lässt sich aus dem Browser installieren und braucht daher kein Konto in einem App-Store. Sie läuft auf iPhone und Android.' },
       { q: 'Warum soll ich die App vom Home-Bildschirm nutzen?', a: 'Die Daten im Browser-Tab und in der App auf dem Home-Bildschirm sind getrennt. Füge Ovavis zuerst dem Home-Bildschirm hinzu und nutze nur diese Kopie.' },
     ],
@@ -307,6 +310,7 @@ const de: Dict = {
   footer: {
     tagline: 'Ein privater Periodentracker. Die Vorhersagen sind Schätzungen und kein Verhütungsmittel.',
     github: 'GitHub',
+    roadmap: { label: 'Neuigkeiten', href: '/de/updates' },
     imprint: { label: 'Impressum', href: '/impressum' },
     privacy: { label: 'Datenschutz', href: '/datenschutz' },
   },

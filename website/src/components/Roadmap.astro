@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import { SITE } from '../i18n';
+import { copy, formatDate, released, type Lang } from '../roadmap';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = copy[lang];
+const de = lang === 'de';
+const url = (p: string) => SITE + p;
+const home = de ? '/de/' : '/';
+const other = de ? { path: '/updates', label: 'English', lang: 'en' } : { path: '/de/updates', label: 'Deutsch', lang: 'de' };
+const footer = de
+  ? { imprint: ['/impressum', 'Impressum'], privacy: ['/datenschutz', 'Datenschutz'] }
+  : { imprint: ['/imprint', 'Imprint'], privacy: ['/privacy', 'Privacy'] };
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'" />
+  <title>{c.metaTitle}</title>
+  <meta name="description" content={c.description} />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="canonical" href={url(c.path)} />
+  <link rel="alternate" hreflang="en" href={url(copy.en.path)} />
+  <link rel="alternate" hreflang="de" href={url(copy.de.path)} />
+  <link rel="alternate" hreflang="x-default" href={url(copy.en.path)} />
+  <link rel="alternate" type="application/atom+xml" title={c.feedTitle} href={c.feedPath} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={c.metaTitle} />
+  <meta property="og:description" content={c.description} />
+  <meta property="og:url" content={url(c.path)} />
+  <meta property="og:locale" content={de ? 'de_DE' : 'en_US'} />
+  <meta property="og:image" content={url('/app-icon.png')} />
+  <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#170d22" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <header class="rm-top wrap">
+    <a class="brand" href={home}><img src="/app-icon.png" alt="" width="32" height="32" />Ovavis</a>
+    <a class="rm-lang" href={other.path} hreflang={other.lang} lang={other.lang}>{other.label}</a>
+  </header>
+  <main class="rm wrap">
+    <h1>{c.title}</h1>
+    <p class="rm-lede">{c.lede}</p>
+    <p class="rm-feed"><a href={c.feedPath} type="application/atom+xml">{c.feed}</a></p>
+
+
+    <section aria-labelledby="released">
+            {released.map((r) => (
+        <div class="rm-release" id={'d' + r.date}>
+          <h3><time datetime={r.date}>{formatDate(r.date, lang)}</time></h3>
+          <ul>
+            {r.items.map((e) => <li><strong>{e[lang].t}</strong> {e[lang].d}</li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </main>
+  <footer class="rm-foot wrap">
+    <a href={home}>{c.back}</a>
+    <a href={footer.imprint[0]}>{footer.imprint[1]}</a>
+    <a href={footer.privacy[0]}>{footer.privacy[1]}</a>
+  </footer>
+</body>
+</html>
+
+<style is:global>
+  .rm-top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+  .rm-lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; font-weight: 500; text-decoration: none; }
+  .rm-lang:hover { color: var(--ink); }
+  .rm { max-width: 760px; padding-block: 2rem 4rem; }
+  .rm h1 { font-size: clamp(38px, 8vw, 56px); }
+  .rm-lede { margin-top: 1rem; color: var(--ink-soft); font-size: 1.125rem; line-height: 1.6; max-width: 60ch; }
+  .rm-feed { margin-top: 1rem; font-size: .9375rem; }
+  .rm-feed a { display: inline-flex; align-items: center; min-height: 44px; }
+  .rm section { margin-top: 3.5rem; }
+  .rm h2 { font-size: clamp(26px, 4.5vw, 34px); }
+  .rm-sub { margin-top: .5rem; color: var(--ink-faint); }
+  .rm-list { display: grid; gap: 14px; margin-top: 1.25rem; }
+  .rm-item { padding: 1.25rem 1.4rem; }
+  .rm-item p { margin-top: .4rem; color: var(--ink-soft); }
+  .rm-release { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); }
+  .rm-release h3 { font-size: 1.0625rem; color: var(--ink); }
+  .rm-release ul { margin: .9rem 0 0; padding-left: 1.2rem; color: var(--ink-soft); }
+  .rm-release li { margin: .6rem 0; padding-left: .2rem; }
+  .rm-release li strong { color: var(--ink); font-weight: 600; }
+  .rm-foot { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-block: 2rem 3rem; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); font-size: .9375rem; }
+  .rm-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
+  .rm-foot a:hover { color: var(--ink); }
+</style>

@@ -9,6 +9,7 @@
   import { buildICS, normalizeOptions, DEFAULT_TITLE, type CalendarOptions } from "./ics";
   import { renderShareCard } from "./ShareCard";
   import { sharePng } from "./sharePng";
+  import PartnerSheet from "./PartnerSheet.svelte";
   import "../settings/form.css";
 
   const slug = APP_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -16,6 +17,7 @@
   let opts = $state<CalendarOptions>(normalizeOptions(app.extra<Partial<CalendarOptions>>("calendarExport")));
   let msg = $state<{ ok: boolean; text: string } | null>(null);
   let busy = $state(false);
+  let partnerOpen = $state(false);
 
   async function persist() {
     await app.setExtra("calendarExport", $state.snapshot(opts));
@@ -76,10 +78,14 @@
 
 <Glass>
   <h2 class="h">{t("Share with a partner")}</h2>
-  <p class="s-hint">{t("The card shows today's phase, the cycle day and the days until the next period. It holds no other data.")}</p>
+  <p class="s-hint">{t("Pick what to include. Then send it as a message, an image or a link.")}</p>
+  <button class="s-btn primary block" onclick={() => (partnerOpen = true)} aria-haspopup="dialog">{t("Share with partner")}</button>
+  <p class="s-hint gap">{t("The card shows today's phase, the cycle day and the days until the next period. It holds no other data.")}</p>
   <button class="s-btn block" disabled={busy} onclick={shareToday}>{t("Share today's phase")}</button>
 </Glass>
 </div>
+
+{#if partnerOpen}<PartnerSheet onclose={() => (partnerOpen = false)} />{/if}
 
 {#if msg}<p class={msg.ok ? "s-ok" : "s-err"} role="status">{msg.text}</p>{/if}
 
@@ -90,4 +96,5 @@
   .check input { width: 22px; height: 22px; accent-color: var(--bloom); }
   .share { display: grid; gap: 14px; }
   p + .s-btn { margin-top: 14px; }
+  .gap { margin-top: 18px; }
 </style>

@@ -27,7 +27,7 @@ This is a private cycle tracker as a PWA. All data stays on the device. The app 
 
 ## Release
 
-New work goes to main and to the test version with `pnpm run deploy:test`. Release the app with `git push origin main:live` only after the user agrees. GitHub Pages then publishes app.ovavis.com.
+New work goes to main and to the test version with `pnpm run deploy:test`. Release the app with `git push origin main:live` only after the user agrees. GitHub Pages then publishes app.ovavis.com. After a release, add the new features to website/src/roadmap.ts and deploy the website.
 
 ## Checks
 

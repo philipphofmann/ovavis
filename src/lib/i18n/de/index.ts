@@ -4,5 +4,6 @@ import { insights } from "./insights";
 import { settings } from "./settings";
 import { log } from "./log";
 import { tips } from "./tips";
+import { partner } from "./partner";
 
-export const de: Record<string, string> = { ...core, ...insights, ...settings, ...log, ...tips };
+export const de: Record<string, string> = { ...core, ...insights, ...settings, ...log, ...tips, ...partner };

@@ -1,0 +1,163 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'" />
+  <meta name="robots" content="noindex" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Ovavis</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#170d22" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body>
+  <header class="pt-top wrap">
+    <a class="brand" href="/" id="pt-brand"><img src="/app-icon.png" alt="" width="32" height="32" />Ovavis</a>
+    <button type="button" class="pt-lang" id="pt-lang"></button>
+  </header>
+  <main class="pt wrap" id="pt-main">
+    <noscript><p class="pt-note">Please turn on JavaScript to read this link. Bitte aktiviere JavaScript, um diesen Link zu lesen.</p></noscript>
+  </main>
+  <footer class="pt-foot wrap" id="pt-foot"></footer>
+
+  <script>
+    import { copy, decode, view, localToday, formatDay, PHASES, type Lang, type Shared } from '../partner';
+
+    const main = document.getElementById('pt-main')!;
+    const foot = document.getElementById('pt-foot')!;
+    const langBtn = document.getElementById('pt-lang') as HTMLButtonElement;
+    const brand = document.getElementById('pt-brand') as HTMLAnchorElement;
+
+    let lang: Lang = navigator.language && navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en';
+
+    function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function chips(items: string[], cls: string) {
+      const ul = el('ul', 'pt-chips');
+      for (const t of items) ul.appendChild(el('li', cls, t));
+      return ul;
+    }
+
+    function section(title: string, id: string) {
+      const s = el('section', 'pt-sec');
+      s.setAttribute('aria-labelledby', id);
+      const h = el('h2', undefined, title);
+      h.id = id;
+      s.appendChild(h);
+      return s;
+    }
+
+    function render() {
+      const c = copy[lang];
+      document.documentElement.lang = c.htmlLang;
+      document.title = c.title + ' | Ovavis';
+      langBtn.textContent = c.switchTo;
+      langBtn.lang = lang === 'de' ? 'en' : 'de';
+      langBtn.setAttribute('aria-label', c.switchLabel + ': ' + c.switchTo);
+      brand.href = c.homeHref;
+      foot.replaceChildren();
+      for (const [href, label] of [[c.homeHref, c.home], c.imprint, c.privacy]) {
+        const a = el('a', undefined, label);
+        a.href = href;
+        foot.appendChild(a);
+      }
+
+      main.replaceChildren();
+      const data: Shared | null = decode(location.hash);
+      if (!data) {
+        main.appendChild(el('h1', undefined, c.emptyTitle));
+        main.appendChild(el('p', 'pt-lede', c.emptyText));
+        const a = el('a', 'btn-primary pt-cta', c.home);
+        a.href = c.homeHref;
+        main.appendChild(a);
+        return;
+      }
+      const v = view(data, localToday());
+      main.appendChild(el('h1', undefined, c.heading));
+      main.appendChild(el('p', 'pt-lede', c.lede));
+      if (v.old) main.appendChild(el('p', 'pt-old', c.old(v.since)));
+
+      if (data.p && (PHASES as readonly string[]).includes(data.p)) {
+        const ph = c.phases[data.p];
+        const s = section(c.phaseLabel, 'pt-h-phase');
+        const card = el('div', 'glass-card pt-card');
+        card.appendChild(el('p', 'pt-big', ph.name));
+        card.appendChild(el('p', 'pt-text', ph.text));
+        s.appendChild(card);
+        main.appendChild(s);
+      }
+      if (v.days !== undefined) {
+        const s = section(c.period, 'pt-h-days');
+        const card = el('div', 'glass-card pt-card');
+        const label = v.days > 0 ? c.inDays(v.days) : v.days === 0 ? c.today : c.late(-v.days);
+        card.appendChild(el('p', 'pt-big', label));
+        s.appendChild(card);
+        main.appendChild(s);
+      }
+      if (data.m.length) {
+        const s = section(c.feelingsLabel, 'pt-h-m');
+        s.appendChild(chips(data.m.map((k) => c.feelings[k]), 'pt-chip'));
+        main.appendChild(s);
+      }
+      if (data.w.length) {
+        const s = section(c.wishesLabel, 'pt-h-w');
+        s.appendChild(chips(data.w.map((k) => c.wishes[k]), 'pt-chip pt-chip-wish'));
+        main.appendChild(s);
+      }
+      if (data.p) {
+        const tips = c.tips[data.p];
+        if (tips && tips.length) {
+          const s = section(c.tipsLabel, 'pt-h-tips');
+          const ul = el('ul', 'pt-tips');
+          for (const t of tips) ul.appendChild(el('li', undefined, t));
+          s.appendChild(ul);
+          main.appendChild(s);
+        }
+      }
+      main.appendChild(el('p', 'pt-date', c.shared(formatDay(data.s, lang))));
+      main.appendChild(el('p', 'pt-private', c.private));
+    }
+
+    langBtn.addEventListener('click', () => { lang = lang === 'de' ? 'en' : 'de'; render(); });
+    window.addEventListener('hashchange', render);
+    render();
+  </script>
+</body>
+</html>
+
+<style is:global>
+  .pt-top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+  .pt-lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+  .pt-lang:hover { color: var(--ink); }
+  .pt { max-width: 640px; padding-block: 2rem 4rem; }
+  .pt h1 { font-size: clamp(34px, 8vw, 52px); }
+  .pt-lede { margin-top: 1rem; color: var(--ink-soft); font-size: 1.125rem; line-height: 1.6; max-width: 56ch; }
+  .pt-old { margin-top: 1.25rem; padding: .75rem 1rem; border-radius: 16px; background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--ink); }
+  .pt .pt-sec { margin-top: 2rem; padding: 0; }
+  .pt-sec h2 { font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--ink-faint); font-weight: 550; }
+  .pt-card { margin-top: .75rem; padding: 1.25rem 1.4rem; }
+  .pt-big { font-size: clamp(26px, 6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--ink); }
+  .pt-text { margin-top: .5rem; color: var(--ink-soft); }
+  .pt-chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: .75rem 0 0; padding: 0; }
+  .pt-chip { padding: 8px 16px; border-radius: 999px; background: var(--glass); box-shadow: var(--glass-shadow); font-size: 16px; font-weight: 500; color: var(--ink); }
+  .pt-chip-wish { background: var(--smoke); color: var(--smoke-ink); }
+  .pt-tips { margin: .75rem 0 0; padding-left: 1.2rem; color: var(--ink-soft); }
+  .pt-tips li { margin: .5rem 0; }
+  .pt-date { margin-top: 2.5rem; color: var(--ink-faint); font-size: .9375rem; }
+  .pt-private { margin-top: .5rem; color: var(--ink-faint); font-size: .9375rem; }
+  .pt-cta { margin-top: 1.75rem; }
+  .pt-foot { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-block: 2rem 3rem; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); font-size: .9375rem; }
+  .pt-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); }
+  .pt-foot a:hover { color: var(--ink); }
+</style>

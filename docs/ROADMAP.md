@@ -27,6 +27,7 @@ Features from Clue and other trackers that Ovavis could add. Update the status w
 | More optional categories | Sleep duration, supplements, vulva and vagina, urine. On test.ovavis.com first. |
 | Phase tips | Sentences to tell others at three levels of disclosure, and self-care tips with a DOI source each. A home card shows them after mood or cramp logs. The texts need a professional review. On test.ovavis.com first. |
 | Longer onboarding | Choose what to track and a short tour of the tabs. The tour can be opened again in You. On test.ovavis.com first. |
+| Share with partner | Text, image or link. The sender picks phase, days, feelings and wishes. The link opens ovavis.com/p and keeps the data after the #. On test.ovavis.com first. |
 | More skin tags | Redness, blackheads, sensitive skin, chin or jaw. Skin breakout has an intensity. On test.ovavis.com first. |
 
 ## Next
