@@ -10,7 +10,7 @@ Features from Clue and other trackers that Ovavis could add. Update the status w
 | Intensity for pain and some body symptoms | Mild, moderate, severe. Stored per tag. |
 | Tracking options | Choose which categories the log sheet shows. |
 | New optional categories | Period products, skin, mind, ailments. Hidden by default. |
-| German translation | Follows the phone language. Switch under You. |
+| German and Spanish translation | Follows the phone language. Switch under You. |
 | Drag the home ring through days | Day card shows logs or predictions for the selected day. |
 | Gestures | Swipe days in the log sheet and day card, scrub the cycle chart, swipe months, hold a calendar day, drag to mark a period. |
 | Import guide | Steps for Clue, Flo, drip and Mensinator on Welcome, in You and on the website. |

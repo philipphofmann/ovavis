@@ -221,7 +221,7 @@
   const ringStyles = [{ id: "pills", label: "Glass pills" }, { id: "dots", label: "Phase arcs" }] as const;
   const ringStyle = $derived(app.extra<string>("ringStyle") ?? "pills");
   const themeChoice = $derived(parseTheme(app.extra("theme")));
-  const langs: { id: LangSetting; label: string }[] = [{ id: "auto", label: "Automatic" }, { id: "en", label: "English" }, { id: "de", label: "Deutsch" }];
+  const langs: { id: LangSetting; label: string }[] = [{ id: "auto", label: "Automatic" }, { id: "en", label: "English" }, { id: "de", label: "Deutsch" }, { id: "es", label: "Español" }];
   const hasDays = $derived(Object.keys(app.days).length > 0);
   const overdue = $derived(backupDue());
   const lastText = $derived.by(() => {

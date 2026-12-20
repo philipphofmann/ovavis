@@ -5,16 +5,16 @@ import type { Flow } from "../core/model";
 import type { ForeignImport } from "./index";
 import { Builder, csvRows, readDate } from "./shared";
 
-const DATE_NAMES = ["date", "day", "datum", "tag"];
-const FLOW_NAMES = ["flow", "period", "bleeding", "menstruation", "blutung", "periode", "menses"];
+const DATE_NAMES = ["date", "day", "datum", "tag", "fecha", "dia", "día"];
+const FLOW_NAMES = ["flow", "period", "bleeding", "menstruation", "blutung", "periode", "menses", "flujo", "periodo", "período", "regla", "sangrado"];
 const WORDS = new Map<string, Flow | null>([
-  ["spotting", "spotting"], ["spot", "spotting"], ["schmierblutung", "spotting"],
-  ["light", "light"], ["leicht", "light"], ["low", "light"], ["l", "light"],
-  ["medium", "medium"], ["mittel", "medium"], ["normal", "medium"], ["moderate", "medium"], ["m", "medium"],
-  ["heavy", "heavy"], ["stark", "heavy"], ["high", "heavy"], ["h", "heavy"], ["very_heavy", "heavy"],
-  ["yes", "medium"], ["y", "medium"], ["true", "medium"], ["ja", "medium"], ["x", "medium"],
+  ["spotting", "spotting"], ["spot", "spotting"], ["schmierblutung", "spotting"], ["manchado", "spotting"],
+  ["light", "light"], ["leicht", "light"], ["low", "light"], ["l", "light"], ["leve", "light"], ["ligero", "light"], ["ligera", "light"],
+  ["medium", "medium"], ["mittel", "medium"], ["normal", "medium"], ["moderate", "medium"], ["m", "medium"], ["moderado", "medium"], ["moderada", "medium"], ["medio", "medium"], ["media", "medium"],
+  ["heavy", "heavy"], ["stark", "heavy"], ["high", "heavy"], ["h", "heavy"], ["very_heavy", "heavy"], ["abundante", "heavy"], ["fuerte", "heavy"],
+  ["yes", "medium"], ["y", "medium"], ["true", "medium"], ["ja", "medium"], ["sí", "medium"], ["si", "medium"], ["x", "medium"],
   ["1", "light"], ["2", "medium"], ["3", "heavy"], ["4", "heavy"],
-  ["no", null], ["n", null], ["false", null], ["nein", null], ["none", null], ["0", null],
+  ["no", null], ["n", null], ["false", null], ["nein", null], ["ninguno", null], ["none", null], ["0", null],
 ]);
 
 /** null means no bleeding, undefined means unreadable. */

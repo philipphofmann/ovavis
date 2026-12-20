@@ -71,7 +71,7 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 
 - Appearance. Automatic follows the phone. Light mode and Dark mode set the look yourself.
 - Six backgrounds. Aurora, Rosé, Mint, Iris, Dusk and Night. Each one has a dark and a light variant.
-- Languages. English and German. Automatic follows the phone language.
+- Languages. English, German and Spanish. Automatic follows the phone language.
 - Cycle length and period length that Ovavis uses until you have two full cycles.
 - A switch to hide the fertile window and ovulation.
 

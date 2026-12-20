@@ -1,5 +1,5 @@
 // Partner link page. Format: docs/partner-link.md, version 1.
-export type Lang = 'en' | 'de';
+export type Lang = 'en' | 'de' | 'es';
 export const PHASES = ['period', 'follicular', 'fertile', 'ovulation', 'luteal', 'late'] as const;
 export const FEELINGS = ['sensitive', 'irritable', 'anxious', 'sad', 'tired', 'cramps', 'headache', 'bloated', 'calm', 'happy', 'energized'] as const;
 export const WISHES = ['quiet', 'space', 'company', 'hug', 'warmth', 'help', 'patience', 'fewer_plans', 'talk', 'snacks', 'walk'] as const;
@@ -85,7 +85,7 @@ export function localToday(d = new Date()): string {
 export function formatDay(s: string, lang: Lang): string {
   const t = parseDay(s);
   if (t === null) return s;
-  return new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(t);
+  return new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : lang === 'es' ? 'es-ES' : 'en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(t);
 }
 
 export interface Copy {
@@ -93,7 +93,6 @@ export interface Copy {
   title: string;
   description: string;
   switchLabel: string;
-  switchTo: string;
   heading: string;
   lede: string;
   phaseLabel: string;
@@ -127,7 +126,6 @@ export const copy: Record<Lang, Copy> = {
     title: 'Someone shared how they are doing',
     description: 'A private note from a person who uses Ovavis. The content sits in the link and never reaches a server.',
     switchLabel: 'Language',
-    switchTo: 'Deutsch',
     heading: 'Someone shared how they are doing',
     lede: 'They chose what to show. This is a snapshot, so it can change from day to day.',
     phaseLabel: 'Where they are in their cycle',
@@ -200,7 +198,6 @@ export const copy: Record<Lang, Copy> = {
     title: 'Jemand teilt mit dir, wie es gerade geht',
     description: 'Eine private Nachricht von einer Person, die Ovavis nutzt. Der Inhalt steckt im Link und erreicht nie einen Server.',
     switchLabel: 'Sprache',
-    switchTo: 'English',
     heading: 'Jemand teilt mit dir, wie es gerade geht',
     lede: 'Die Person hat selbst gewählt, was du siehst. Es ist eine Momentaufnahme und kann sich von Tag zu Tag ändern.',
     phaseLabel: 'Wo die Person im Zyklus steht',
@@ -267,5 +264,77 @@ export const copy: Record<Lang, Copy> = {
     noscript: 'Diese Seite braucht JavaScript, um den Link in deinem Browser zu lesen.',
     imprint: ['/impressum', 'Impressum'],
     privacy: ['/datenschutz', 'Datenschutz'],
+  },
+  es: {
+    htmlLang: 'es',
+    title: 'Alguien ha compartido cómo se encuentra',
+    description: 'Una nota privada de una persona que usa Ovavis. El contenido está en el enlace y nunca llega a un servidor.',
+    switchLabel: 'Idioma',
+    heading: 'Alguien ha compartido cómo se encuentra',
+    lede: 'Esa persona ha elegido qué mostrar. Es una instantánea, así que puede cambiar de un día a otro.',
+    phaseLabel: 'En qué punto de su ciclo está',
+    phases: {
+      period: { name: 'Periodo', text: 'Está con el periodo. La energía y el ánimo pueden estar bajos, y algunas personas tienen cólicos.' },
+      follicular: { name: 'Después del periodo', text: 'El periodo ya terminó. Muchas personas se sienten más ligeras y con más energía en esta fase.' },
+      fertile: { name: 'Días fértiles', text: 'Es la mitad del ciclo. El ánimo y la energía suelen estar bien.' },
+      ovulation: { name: 'Ovulación', text: 'Es la mitad del ciclo. El ánimo y la energía suelen estar bien.' },
+      luteal: { name: 'Antes del periodo', text: 'El periodo se acerca. Algunas personas se sienten ahora más sensibles, cansadas o irritables.' },
+      late: { name: 'El periodo se retrasa', text: 'El periodo aún no ha empezado. Los ciclos varían, así que unos días de retraso son habituales.' },
+    },
+    period: 'Periodo esperado',
+    inDays: (n) => (n === 1 ? 'en 1 día' : 'en ' + n + ' días'),
+    today: 'alrededor de hoy',
+    late: (n) => (n === 1 ? '1 día más tarde de lo esperado' : n + ' días más tarde de lo esperado'),
+    feelingsLabel: 'Cómo se siente',
+    feelings: {
+      sensitive: 'Sensible', irritable: 'Irritable', anxious: 'Con ansiedad', sad: 'Triste', tired: 'Cansancio', cramps: 'Cólicos',
+      headache: 'Dolor de cabeza', bloated: 'Hinchazón', calm: 'Tranquilidad', happy: 'Alegría', energized: 'Con energía',
+    },
+    wishesLabel: 'Qué le ayuda ahora',
+    wishes: {
+      quiet: 'Tranquilidad', space: 'Un poco de espacio', company: 'Compañía', hug: 'Un abrazo', warmth: 'Algo caliente',
+      help: 'Una mano', patience: 'Paciencia', fewer_plans: 'Menos planes', talk: 'Hablar', snacks: 'Algo de picar', walk: 'Un paseo',
+    },
+    tipsLabel: 'Ideas para ti',
+    tips: {
+      period: [
+        'Pregunta qué ayudaría en lugar de adivinar.',
+        'Ofrécete a encargarte de algo, como cocinar o un recado.',
+        'Una bolsa de agua caliente o una infusión es un gesto pequeño que suele gustar.',
+      ],
+      follicular: [
+        'Pregunta si le apetece hacer algún plan contigo.',
+        'Da las gracias por las pequeñas cosas. Mantiene el ambiente cálido.',
+      ],
+      fertile: [
+        'Pregunta cómo le gustaría pasar el tiempo contigo.',
+        'Consulta los planes. No des nada por supuesto.',
+      ],
+      ovulation: [
+        'Pregunta cómo le gustaría pasar el tiempo contigo.',
+        'Consulta los planes. No des nada por supuesto.',
+      ],
+      luteal: [
+        'Pregunta qué ayudaría en lugar de adivinar.',
+        'Mantén los planes ligeros. Con menos compromisos hay menos presión.',
+        'Si una conversación se tensa, haz una pausa y retómala más tarde.',
+        'No te tomes a pecho una respuesta corta. Vuelve a preguntar más tarde.',
+      ],
+      late: [
+        'Pregunta cómo está y escucha primero.',
+        'Deja que marque el ritmo. Algunas personas quieren hablar y otras prefieren calma.',
+      ],
+    },
+    shared: (d) => 'Compartido el ' + d,
+    old: (n) => 'Esto tiene ' + n + ' días. Puede que hoy ya no sea así.',
+    private: 'Esta página lee el enlace en tu navegador. No se envía nada a un servidor.',
+    emptyTitle: 'Este enlace no muestra nada',
+    emptyText: 'El enlace está vacío o incompleto. Pide a la persona que lo envíe de nuevo.',
+    home: 'Ir a la página de inicio de Ovavis',
+    homeHref: '/es/',
+    about: 'Ovavis es un registro de periodo privado.',
+    noscript: 'Esta página necesita JavaScript para leer el enlace en tu navegador.',
+    imprint: ['/imprint', 'Aviso legal (en inglés)'],
+    privacy: ['/privacy', 'Privacidad (en inglés)'],
   },
 };

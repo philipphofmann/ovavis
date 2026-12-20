@@ -145,7 +145,7 @@ export function dayRange(from: number, to: number): string {
   return from === to ? t("day {n}", { n: from }) : t("day {from} to {to}", { from, to });
 }
 
-/** Lowercase the first letter unless the word is an acronym such as PMS. German nouns keep their capital. */
+/** Lowercase the first letter unless the word is an acronym such as PMS. German nouns keep their capital. Spanish and English lowercase. */
 export function lowerLabel(label: string): string {
   if (i18n.lang === "de") return label;
   return label.length > 1 && label[1] === label[1].toUpperCase() && label[1] !== label[1].toLowerCase()

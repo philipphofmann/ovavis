@@ -1,13 +1,13 @@
 ---
 import '../styles/global.css';
 import ScrollMotion from './ScrollMotion.astro';
-import { APP, GH, SITE, dicts, type Lang } from '../i18n';
+import { APP, GH, SITE, LANGS, dicts, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = dicts[lang];
-const other = d.switchTo;
-const shots = lang === 'de' ? '/shots/de/' : '/shots/';
+const cur = LANGS.find((l) => l.code === lang)!;
+const shots = lang === 'en' ? '/shots/' : `/shots/${lang}/`;
 const url = (p: string) => SITE + p;
 const bgIds = ['aurora', 'rose', 'mint', 'iris', 'dusk', 'night'];
 // Swatch fills copy the glow colors and strengths of each background in src/app.css.
@@ -65,6 +65,7 @@ const navItems = [
     <link rel="canonical" href={url(d.path)} />
     <link rel="alternate" hreflang="en" href={url('/')} />
     <link rel="alternate" hreflang="de" href={url('/de/')} />
+    <link rel="alternate" hreflang="es" href={url('/es/')} />
     <link rel="alternate" hreflang="x-default" href={url('/')} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={d.title} />
@@ -87,7 +88,14 @@ const navItems = [
           {navItems.map(([h, l]) => <a href={h}>{l}</a>)}
         </nav>
         <div class="header-tools">
-          <a class="lang-link" href={other.path} hreflang={other.hreflang} lang={other.hreflang}>{other.label}</a>
+          <details class="lang-menu">
+            <summary aria-label={d.langLabel + ': ' + cur.label}>{cur.short}</summary>
+            <ul class="lang-list">
+              {LANGS.map((l) => (
+                <li><a href={l.home} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>{l.label}</a></li>
+              ))}
+            </ul>
+          </details>
           <button type="button" class="glass-pill menu-btn" aria-expanded="false" aria-controls="menu" data-open={d.menu} data-close={d.close}>{d.menu}</button>
         </div>
       </div>
@@ -291,7 +299,7 @@ const navItems = [
           <a href={d.footer.roadmap.href}>{d.footer.roadmap.label}</a>
           <a href={d.footer.imprint.href}>{d.footer.imprint.label}</a>
           <a href={d.footer.privacy.href}>{d.footer.privacy.label}</a>
-          <a href={other.path} hreflang={other.hreflang} lang={other.hreflang}>{other.label}</a>
+          {LANGS.filter((l) => l.code !== lang).map((l) => <a href={l.home} hreflang={l.code} lang={l.code}>{l.label}</a>)}
         </nav>
       </div>
     </footer>
@@ -305,6 +313,11 @@ const navItems = [
         btn.addEventListener('click', () => set(!panel.classList.contains('is-open')));
         panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
         addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+        const lang = document.querySelector('.lang-menu');
+        if (lang) {
+          document.addEventListener('click', (e) => { if (!lang.contains(e.target)) lang.removeAttribute('open'); });
+          addEventListener('keydown', (e) => { if (e.key === 'Escape') lang.removeAttribute('open'); });
+        }
       })();
     </script>
     <script is:inline>
@@ -365,8 +378,14 @@ const navItems = [
         .bgs-phone { margin: 0 auto; }
       }
 
-      .lang-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 999px; }
-      .lang-link:hover { color: var(--ink); }
+      .lang-menu { position: relative; }
+      .lang-menu summary { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; border-radius: 999px; cursor: pointer; list-style: none; }
+      .lang-menu summary::-webkit-details-marker { display: none; }
+      .lang-menu summary:hover, .lang-menu[open] summary { color: var(--ink); }
+      .lang-list { position: absolute; right: 0; top: calc(100% + 8px); z-index: 60; min-width: 160px; margin: 0; padding: 6px; list-style: none; border-radius: 20px; background: var(--panel); box-shadow: var(--glass-shadow), 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
+      .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 14px; }
+      .lang-list a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+      .lang-list a[aria-current] { font-weight: 650; }
       .share-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 640px; }
       .share-phones .phone { flex: none; }
       .share-phones .phone figcaption { font-size: 14.5px; }

@@ -1,0 +1,62 @@
+/** Spanish strings for sharing with a partner. Keys are the exact English text. */
+export const partner: Record<string, string> = {
+  // Sheet
+  "Share with partner": "Compartir con tu pareja",
+  "Only what you choose goes into the message. The link keeps it after the # mark, which browsers do not send to any server.":
+    "En el mensaje solo entra lo que eliges. El enlace lo guarda después del signo #, y los navegadores no envían esa parte a ningún servidor.",
+  "What to include": "Qué incluir",
+  "Phase": "Fase",
+  "Days until your period": "Días hasta tu periodo",
+  "Cycle day": "Día del ciclo",
+  "Show fertile window and ovulation": "Mostrar ventana fértil y ovulación",
+  "Off by default. Without it, the message says follicular phase on these days.": "Desactivado por defecto. Sin esta opción, el mensaje dice fase folicular en esos días.",
+  "How you feel": "Cómo te sientes",
+  "What helps you": "Qué te ayuda",
+  "Preview": "Vista previa",
+  "Choose at least one item.": "Elige al menos un elemento.",
+  "Share text": "Compartir texto",
+  "Share image": "Compartir imagen",
+  "Share link": "Compartir enlace",
+  "Text shared.": "Texto compartido.",
+  "Text copied.": "Texto copiado.",
+  "Link shared.": "Enlace compartido.",
+  "Link copied.": "Enlace copiado.",
+  "Image shared.": "Imagen compartida.",
+  "Image saved.": "Imagen guardada.",
+  "The app could not share this.": "La app no pudo compartirlo.",
+  "Pick what to include. Then send it as a message, an image or a link.": "Elige qué incluir. Luego envíalo como mensaje, imagen o enlace.",
+
+  // Chips
+  "Sensitive": "Sensible", "Irritable": "Irritable", "Anxious": "Ansiedad", "Sad": "Tristeza", "Tired": "Cansancio",
+  "Cramps": "Cólicos", "Headache": "Dolor de cabeza", "Bloated": "Hinchazón", "Happy": "Alegría",
+  "Quiet time": "Tranquilidad", "Some space": "Algo de espacio", "Company": "Compañía", "A hug": "Un abrazo", "Something warm": "Algo caliente",
+  "A bit of help": "Un poco de ayuda", "Patience": "Paciencia", "Fewer plans": "Menos planes", "To talk": "Hablar", "Snacks": "Algo de picar", "A walk": "Un paseo",
+
+  // Image
+  "How I feel": "Cómo me siento",
+  "What helps me": "Qué me ayuda",
+
+  // Message
+  "I have my period.": "Tengo el periodo.",
+  "I am in my follicular phase.": "Estoy en mi fase folicular.",
+  "I am in my fertile window.": "Estoy en mi ventana fértil.",
+  "I am probably ovulating.": "Probablemente estoy ovulando.",
+  "I am in my luteal phase.": "Estoy en mi fase lútea.",
+  "My period is late.": "Mi periodo se ha retrasado.",
+  "Cycle day {n}.": "Día {n} del ciclo.",
+  "My period is due today.": "Mi periodo debería llegar hoy.",
+  "My period is due tomorrow.": "Mi periodo debería llegar mañana.",
+  "My period is due in {n} days.": "Mi periodo debería llegar en {n} días.",
+  "My period is 1 day late.": "Mi periodo lleva 1 día de retraso.",
+  "My period is {n} days late.": "Mi periodo lleva {n} días de retraso.",
+  "{list} and {last}": "{list} y {last}",
+  "I feel {list}.": "Me siento {list}.",
+  "I have {list}.": "Tengo {list}.",
+  "I would like {list}.": "Me vendría bien {list}.",
+  "sensitive": "sensible", "irritable": "irritable", "anxious": "con ansiedad", "sad": "triste", "tired": "con cansancio",
+  "bloated": "con hinchazón", "calm": "en calma", "happy": "alegre", "energized": "con energía",
+  "cramps": "cólicos", "a headache": "dolor de cabeza",
+  "a quiet evening": "una tarde tranquila", "some space": "algo de espacio", "company": "compañía", "a hug": "un abrazo",
+  "something warm": "algo caliente", "a bit of help": "un poco de ayuda", "some patience": "algo de paciencia", "fewer plans": "menos planes",
+  "a chance to talk": "poder hablar", "snacks": "algo de picar", "a walk together": "un paseo juntos",
+};

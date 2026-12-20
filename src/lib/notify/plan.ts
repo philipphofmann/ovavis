@@ -14,20 +14,25 @@ export const DEFAULT_BODY = "Check your app";
  * Neutral text in the app language. The service worker imports this file, so it cannot import the i18n module.
  * It reads the language the same way i18n does. The same German text is also in i18n/de/settings.ts for the test notification.
  */
-function planLang(): "en" | "de" {
+function planLang(): "en" | "de" | "es" {
   let lang = "";
   try { lang = localStorage.getItem("lang") ?? ""; } catch { /* no storage */ }
-  if (lang === "en" || lang === "de") return lang;
-  return typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
+  if (lang === "en" || lang === "de" || lang === "es") return lang;
+  const nav = typeof navigator !== "undefined" ? navigator.language.toLowerCase() : "en";
+  return nav.startsWith("de") ? "de" : nav.startsWith("es") ? "es" : "en";
 }
 export function planText(): { title: string; body: string } {
-  return planLang() === "de" ? { title: "Kurzer Hinweis", body: "Schau in deine App" } : { title: DEFAULT_TITLE, body: DEFAULT_BODY };
+  const l = planLang();
+  if (l === "de") return { title: "Kurzer Hinweis", body: "Schau in deine App" };
+  if (l === "es") return { title: "Aviso", body: "Revisa tu app" };
+  return { title: DEFAULT_TITLE, body: DEFAULT_BODY };
 }
 /** The backup reminder may name the backup. It says nothing about health. */
 export function backupText(): { title: string; body: string } {
-  return planLang() === "de"
-    ? { title: "Zeit für ein Backup", body: "Sichere eine Kopie deiner Daten im Tab Du." }
-    : { title: "Time for a backup", body: "Save a copy of your data in You." };
+  const l = planLang();
+  if (l === "de") return { title: "Zeit für ein Backup", body: "Sichere eine Kopie deiner Daten im Tab Du." };
+  if (l === "es") return { title: "Es hora de una copia de seguridad", body: "Guarda una copia de tus datos en Tú." };
+  return { title: "Time for a backup", body: "Save a copy of your data in You." };
 }
 /** The page a backup notification opens. App.svelte reads view and anchor. */
 export const BACKUP_URL = "?view=settings&anchor=backup";

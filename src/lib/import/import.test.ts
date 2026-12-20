@@ -121,6 +121,10 @@ describe("generic CSV", () => {
     const r = (await parseForeign("x.csv", genericSemi))!;
     expect(r.data.days.map((d) => d.flow)).toEqual(["heavy", "light"]);
   });
+  it("reads Spanish headers and words", async () => {
+    const r = (await parseForeign("es.csv", "fecha,flujo\n2026-03-01,leve\n2026-03-02,moderado\n2026-03-03,abundante\n2026-03-04,manchado\n"))!;
+    expect(r.data.days.map((d) => d.flow)).toEqual(["light", "medium", "heavy", "spotting"]);
+  });
 });
 
 describe("safety", () => {

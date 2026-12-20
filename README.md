@@ -116,7 +116,7 @@ You can also follow a birth control method. The pill has its own tracker. A horm
 
 ## Make it yours
 
-Light and dark follow the phone, or you pick one. Six backgrounds set the mood. They are Aurora, Rosé, Mint, Iris, Dusk and Night. A choice between glass pills and phase arcs changes the home ring. The app is available in English and German and follows the phone language.
+Light and dark follow the phone, or you pick one. Six backgrounds set the mood. They are Aurora, Rosé, Mint, Iris, Dusk and Night. A choice between glass pills and phase arcs changes the home ring. The app is available in English, German and Spanish and follows the phone language.
 
 <p align="center">
   <a href="docs/screenshots/you.webp"><img src="docs/screenshots/you.webp" alt="The You page with the Appearance and Background settings" width="320"></a>
@@ -223,7 +223,7 @@ Run `pnpm check`, `pnpm test` and `pnpm build` before you push. [AGENTS.md](AGEN
 - `src/lib/views` has the Today, Calendar, Insights and You screens and the log sheet.
 - `src/lib/ui` has the glass surface, the cycle ring, the tab bar and the themes.
 - `src/lib/import` has the importers for Clue, Flo, drip, Mensinator and generic CSV.
-- `src/lib/i18n` has the English text and the German translation.
+- `src/lib/i18n` has the English text and the German and Spanish translations.
 - `src/lib/modes`, `pregnancy`, `contraception` and `pill` have the life stage modes and birth control.
 - `src/lib/notify` and `share` have reminders, calendar export and the phase card.
 - `public` has the icons and the favicon.

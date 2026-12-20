@@ -49,8 +49,8 @@ export function forecastLabel(id: string, custom: { id: string; label: string }[
 
 /** "Cramps", "Cramps and bloating", "Cramps, bloating and cravings". */
 export function joinLabels(labels: string[]): string {
-  // German nouns keep their capital letter. English labels continue in lower case.
-  const l = labels.map((s, i) => (i === 0 || i18n.lang !== "en" ? s : s.charAt(0).toLowerCase() + s.slice(1)));
+  // German nouns keep their capital letter. English and Spanish labels continue in lower case.
+  const l = labels.map((s, i) => (i === 0 || i18n.lang === "de" ? s : s.charAt(0).toLowerCase() + s.slice(1)));
   if (l.length <= 1) return l.join("");
   return t("{head} and {last}", { head: l.slice(0, -1).join(", "), last: l[l.length - 1] });
 }

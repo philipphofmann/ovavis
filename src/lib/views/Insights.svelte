@@ -8,7 +8,7 @@
   import FlowChart from "../insights/FlowChart.svelte";
   import EverythingTracked from "../overview/EverythingTracked.svelte";
   import { PHASE_COLOR } from "../ui/phase";
-  import { t, fmtDay } from "../i18n/index.svelte";
+  import { t, fmtDay, fmtNum } from "../i18n/index.svelte";
   import { tagLabel } from "../core/tags";
   import { diffDays, addDays } from "../core/dates";
   import { lockAxis, rowFromY, stepRow } from "../gestures/insightsscrub";
@@ -166,15 +166,15 @@
   <section class="cards" aria-label={t("Summary")}>
     <Glass class="card" pad="14px 16px 16px" style="--c: var(--iris)">
       <span class="lbl">{t("Average cycle")}</span>
-      <span class="num display">{summary.cycleLength}<small>{t("days")}</small></span>
+      <span class="num display">{fmtNum(summary.cycleLength)}<small>{t("days")}</small></span>
     </Glass>
     <Glass class="card" pad="14px 16px 16px" style="--c: var(--bloom)">
       <span class="lbl">{t("Average period")}</span>
-      <span class="num display">{summary.periodLength}<small>{t("days")}</small></span>
+      <span class="num display">{fmtNum(summary.periodLength)}<small>{t("days")}</small></span>
     </Glass>
     <Glass class="card" pad="14px 16px 16px" style="--c: var(--mint)">
       <span class="lbl">{t("Variation")}</span>
-      <span class="num display">±{summary.variation}<small>{t("days")}</small></span>
+      <span class="num display">±{fmtNum(summary.variation)}<small>{t("days")}</small></span>
     </Glass>
     <Glass class="card" pad="14px 16px 16px" style="--c: var(--apricot)">
       <span class="lbl">{t("Cycles counted")}</span>

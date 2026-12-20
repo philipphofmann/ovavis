@@ -1,18 +1,19 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../i18n';
+import { SITE, LANGS } from '../i18n';
 import { copy, formatDate, released, type Lang } from '../roadmap';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = copy[lang];
-const de = lang === 'de';
 const url = (p: string) => SITE + p;
-const home = de ? '/de/' : '/';
-const other = de ? { path: '/updates', label: 'English', lang: 'en' } : { path: '/de/updates', label: 'Deutsch', lang: 'de' };
-const footer = de
-  ? { imprint: ['/impressum', 'Impressum'], privacy: ['/datenschutz', 'Datenschutz'] }
-  : { imprint: ['/imprint', 'Imprint'], privacy: ['/privacy', 'Privacy'] };
+const home = LANGS.find((l) => l.code === lang)!.home;
+const langLabel = { en: 'Language', de: 'Sprache', es: 'Idioma' }[lang];
+const footer = {
+  en: { imprint: ['/imprint', 'Imprint'], privacy: ['/privacy', 'Privacy'] },
+  de: { imprint: ['/impressum', 'Impressum'], privacy: ['/datenschutz', 'Datenschutz'] },
+  es: { imprint: ['/imprint', 'Aviso legal (en inglés)'], privacy: ['/privacy', 'Privacidad (en inglés)'] },
+}[lang];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -26,13 +27,14 @@ const footer = de
   <link rel="canonical" href={url(c.path)} />
   <link rel="alternate" hreflang="en" href={url(copy.en.path)} />
   <link rel="alternate" hreflang="de" href={url(copy.de.path)} />
+  <link rel="alternate" hreflang="es" href={url(copy.es.path)} />
   <link rel="alternate" hreflang="x-default" href={url(copy.en.path)} />
   <link rel="alternate" type="application/atom+xml" title={c.feedTitle} href={c.feedPath} />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={c.metaTitle} />
   <meta property="og:description" content={c.description} />
   <meta property="og:url" content={url(c.path)} />
-  <meta property="og:locale" content={de ? 'de_DE' : 'en_US'} />
+  <meta property="og:locale" content={{ en: 'en_US', de: 'de_DE', es: 'es_ES' }[lang]} />
   <meta property="og:image" content={url('/app-icon.png')} />
   <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#170d22" media="(prefers-color-scheme: dark)" />
@@ -42,7 +44,9 @@ const footer = de
 <body>
   <header class="rm-top wrap">
     <a class="brand" href={home}><img src="/app-icon.png" alt="" width="32" height="32" />Ovavis</a>
-    <a class="rm-lang" href={other.path} hreflang={other.lang} lang={other.lang}>{other.label}</a>
+    <nav class="rm-langs" aria-label={langLabel}>
+      {LANGS.map((l) => <a href={l.updates} hreflang={l.code} lang={l.code} aria-label={l.label} aria-current={l.code === lang ? 'page' : undefined}>{l.short}</a>)}
+    </nav>
   </header>
   <main class="rm wrap">
     <h1>{c.title}</h1>
@@ -71,8 +75,10 @@ const footer = de
 
 <style is:global>
   .rm-top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
-  .rm-lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; font-weight: 500; text-decoration: none; }
-  .rm-lang:hover { color: var(--ink); }
+  .rm-langs { display: flex; }
+  .rm-langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 8px; color: var(--ink-soft); font-size: 15px; font-weight: 500; text-decoration: none; }
+  .rm-langs a:hover { color: var(--ink); }
+  .rm-langs a[aria-current] { color: var(--ink); font-weight: 700; }
   .rm { max-width: 760px; padding-block: 2rem 4rem; }
   .rm h1 { font-size: clamp(38px, 8vw, 56px); }
   .rm-lede { margin-top: 1rem; color: var(--ink-soft); font-size: 1.125rem; line-height: 1.6; max-width: 60ch; }

@@ -1,4 +1,10 @@
-export type Lang = 'en' | 'de';
+export type Lang = 'en' | 'de' | 'es';
+
+export const LANGS: { code: Lang; short: string; label: string; home: string; updates: string }[] = [
+  { code: 'en', short: 'EN', label: 'English', home: '/', updates: '/updates' },
+  { code: 'de', short: 'DE', label: 'Deutsch', home: '/de/', updates: '/de/updates' },
+  { code: 'es', short: 'ES', label: 'Español', home: '/es/', updates: '/es/updates' },
+];
 
 export const APP = 'https://app.ovavis.com';
 export const GH = 'https://github.com/philipphofmann/ovavis';
@@ -21,7 +27,7 @@ export interface Dict {
   footerNav: string;
   nav: { privacy: string; features: string; switch: string; install: string; openSource: string; faq: string };
   openApp: string;
-  switchTo: { label: string; path: string; hreflang: Lang };
+  langLabel: string;
   hero: { icon: string; pre: string; grad: string; lede: string; install: string; note: string };
   privacy: { pre: string; grad: string; lede: string; items: Item[] };
   bgSec: { h: string; lede: string; bgLabel: string; modeLabel: string; light: string; dark: string; names: string[]; alt: string };
@@ -45,9 +51,9 @@ const en: Dict = {
   close: 'Close',
   mainNav: 'Main',
   footerNav: 'Footer',
+  langLabel: 'Language',
   nav: { privacy: 'Privacy', features: 'Features', switch: 'Import', install: 'Install', openSource: 'Open source', faq: 'FAQ' },
   openApp: 'Open the app',
-  switchTo: { label: 'Deutsch', path: '/de/', hreflang: 'de' },
   hero: {
     icon: 'The Ovavis icon, a satin ring with a pink V',
     pre: 'A period tracker that keeps your data ',
@@ -82,7 +88,7 @@ const en: Dict = {
       { t: 'Fit your stage of life', d: 'Switch to conceive, pregnancy or perimenopause mode.' },
       { t: 'Track birth control', d: 'Follow the pill, ring, patch, injection, implant or IUD with reminders for each change.' },
       { t: 'Set your own reminders', d: 'Add reminders with your own title and time, and send them to your calendar.' },
-      { t: 'Make it yours', d: 'Choose light or dark mode and one of six backgrounds. Use it in English or German.' },
+      { t: 'Make it yours', d: 'Choose light or dark mode and one of six backgrounds. Use it in English, German or Spanish.' },
       { t: 'Share with your doctor', d: 'Create a doctor report as a PDF on your phone.' },
       { t: 'Move in from another app', d: 'Import your history from Clue, Flo, drip and Mensinator.' },
       { t: 'Lock it', d: 'Use a passphrase or a passkey. Export encrypted backups.' },
@@ -206,9 +212,9 @@ const de: Dict = {
   close: 'Schließen',
   mainNav: 'Hauptnavigation',
   footerNav: 'Fußbereich',
+  langLabel: 'Sprache',
   nav: { privacy: 'Datenschutz', features: 'Funktionen', switch: 'Import', install: 'Installieren', openSource: 'Open Source', faq: 'Fragen' },
   openApp: 'App öffnen',
-  switchTo: { label: 'English', path: '/', hreflang: 'en' },
   hero: {
     icon: 'Das Ovavis-Symbol, ein Ring aus Satin mit einem rosa V',
     pre: 'Ein Periodentracker, bei dem deine Daten ',
@@ -243,7 +249,7 @@ const de: Dict = {
       { t: 'Passend zu deiner Lebensphase', d: 'Wechsle in den Modus für Kinderwunsch, Schwangerschaft oder Perimenopause.' },
       { t: 'Verhütung im Blick', d: 'Verfolge Pille, Ring, Pflaster, Spritze, Implantat oder Spirale mit Erinnerungen für jeden Wechsel.' },
       { t: 'Eigene Erinnerungen', d: 'Lege Erinnerungen mit eigenem Titel und eigener Uhrzeit an und schick sie in deinen Kalender.' },
-      { t: 'Ganz nach deinem Geschmack', d: 'Wähle den hellen oder dunklen Modus und einen von sechs Hintergründen. Die App gibt es auf Deutsch und auf Englisch.' },
+      { t: 'Ganz nach deinem Geschmack', d: 'Wähle den hellen oder dunklen Modus und einen von sechs Hintergründen. Die App gibt es auf Deutsch, Englisch und Spanisch.' },
       { t: 'Für deine Ärztin oder deinen Arzt', d: 'Erstelle auf dem Handy einen Bericht als PDF.' },
       { t: 'Von einer anderen App umziehen', d: 'Importiere deinen Verlauf aus Clue, Flo, drip und Mensinator.' },
       { t: 'Mit Sperre', d: 'Nutze eine Passphrase oder einen Passkey. Exportiere verschlüsselte Backups.' },
@@ -356,4 +362,166 @@ const de: Dict = {
   },
 };
 
-export const dicts: Record<Lang, Dict> = { en, de };
+
+const es: Dict = {
+  htmlLang: 'es',
+  path: '/es/',
+  title: 'Ovavis, un registro de periodo privado',
+  description: 'Ovavis es un registro de periodo privado para iPhone y Android. Todos los datos se quedan en tu móvil. Sin cuenta, sin servidor, de código abierto.',
+  ogLocale: 'es_ES',
+  skip: 'Saltar al contenido',
+  menu: 'Menú',
+  close: 'Cerrar',
+  mainNav: 'Principal',
+  footerNav: 'Pie de página',
+  langLabel: 'Idioma',
+  nav: { privacy: 'Privacidad', features: 'Funciones', switch: 'Importar', install: 'Instalar', openSource: 'Código abierto', faq: 'Preguntas' },
+  openApp: 'Abrir la app',
+  hero: {
+    icon: 'El icono de Ovavis, un anillo de satén con una V rosa',
+    pre: 'Un registro de periodo que guarda tus datos ',
+    grad: 'en tu móvil',
+    lede: 'Ovavis registra tu ciclo, predice tu próximo periodo y te muestra patrones en tu historial. No tiene cuenta ni servidor. Tus datos nunca salen del dispositivo.',
+    install: 'Instalar en tu móvil',
+    note: 'Gratis y de código abierto. Funciona en iPhone y Android. Las predicciones son estimaciones y no sirven como anticonceptivos.',
+  },
+  privacy: {
+    pre: 'Tus datos se quedan ',
+    grad: 'contigo',
+    lede: 'Los datos del ciclo están entre los más personales que existen. Ovavis los guarda en un solo lugar, tu móvil.',
+    items: [
+      { t: 'Sin cuenta', d: 'Abre la app y empieza. No pide registro ni correo electrónico.' },
+      { t: 'Sin servidor', d: 'Después de instalarla, la app solo consulta su propia dirección para buscar actualizaciones. Una Content Security Policy solo permite conexiones a esa dirección.' },
+      { t: 'Cifrado en el dispositivo', d: 'Tus datos están en IndexedDB y cifrados con WebCrypto. Una frase de contraseña o una llave de acceso los protege.' },
+      { t: 'Copias de seguridad en tus manos', d: 'Exportas un archivo de copia de seguridad y lo guardas donde quieras. Puedes cifrarlo.' },
+    ],
+  },
+  features: {
+    h: 'Todo lo que necesitas para seguir tu ciclo',
+    lede: 'Estas son pantallas reales de la app, con datos de ejemplo.',
+    phones: [
+      { file: 'today.png', t: 'Hoy', d: 'Desliza por el anillo del ciclo para ver cualquier día, pasado o futuro. Toca la fase para saber qué ocurre en tu cuerpo.', alt: 'La pantalla Hoy con el anillo del ciclo en el día 12 de la ventana fértil y una tarjeta del día debajo' },
+      { file: 'calendar.png', t: 'Calendario', d: 'Mira 12 meses por delante. Desliza entre meses, mantén pulsado un día para ver una vista previa y arrastra por varios días para marcar un periodo.', alt: 'La pantalla Calendario con días de colores para el periodo, la ventana fértil y la ovulación' },
+      { file: 'insights.png', t: 'Análisis', d: 'Consulta el historial del ciclo, el flujo menstrual y el dolor por día, los patrones de síntomas y todo lo que registras, ordenado por fase.', alt: 'La pantalla Análisis con la duración media del ciclo y un gráfico del historial' },
+      { file: 'today-light.png', t: 'Claro y oscuro', d: 'Sigue el ajuste de tu móvil o elige un modo. Escoge uno de seis fondos, de Aurora a Noche.', alt: 'La pantalla Hoy en modo claro con el fondo rosa Rosé' },
+    ],
+    items: [
+      { t: 'Registra tu día', d: 'Anota el flujo menstrual, los síntomas y el ánimo con iconos e intensidad. Tú eliges qué categorías registrar.' },
+      { t: 'Entiende tu ciclo', d: 'Los análisis muestran la duración del ciclo, patrones de síntomas y notas sobre la salud del ciclo.' },
+      { t: 'Se adapta a tu etapa', d: 'Cambia al modo de búsqueda de embarazo, embarazo o perimenopausia.' },
+      { t: 'Anticonceptivos al día', d: 'Sigue la píldora, el anillo, el parche, la inyección, el implante o el DIU con recordatorios para cada cambio.' },
+      { t: 'Tus propios recordatorios', d: 'Crea recordatorios con tu título y tu hora, y envíalos a tu calendario.' },
+      { t: 'A tu manera', d: 'Elige el modo claro u oscuro y uno de seis fondos. Úsala en español, inglés o alemán.' },
+      { t: 'Para tu consulta médica', d: 'Crea un informe en PDF en tu móvil para llevar a la consulta.' },
+      { t: 'Cambia desde otra app', d: 'Importa tu historial de Clue, Flo, drip y Mensinator.' },
+      { t: 'Con bloqueo', d: 'Usa una frase de contraseña o una llave de acceso. Exporta copias de seguridad cifradas.' },
+      { t: 'También sin conexión', d: 'La app se carga una vez y después funciona sin conexión.' },
+    ],
+    noticeStrong: 'Las predicciones son estimaciones.',
+    notice: 'Ovavis no sirve como anticonceptivo. No lo uses para evitar un embarazo.',
+  },
+  bgSec: {
+    h: 'Un fondo para cada estado de ánimo',
+    lede: 'Elige uno de seis fondos y ajusta el modo claro u oscuro a tu gusto. Ovavis también puede seguir el ajuste de tu móvil.',
+    bgLabel: 'Fondo',
+    modeLabel: 'Apariencia',
+    light: 'Claro',
+    dark: 'Oscuro',
+    names: ['Aurora', 'Rosé', 'Menta', 'Iris', 'Atardecer', 'Noche'],
+    alt: 'La pantalla Hoy con el fondo {bg} en modo {mode}',
+  },
+  share: {
+    h: 'Compartir con tu pareja, en privado',
+    lede: 'Elige qué incluir y envíalo como texto, imagen o enlace. Tu pareja solo ve eso.',
+    note: 'El enlace guarda los datos después del símbolo #. Los navegadores nunca envían esa parte a un servidor, así que solo puede leerla quien reciba el enlace.',
+    phones: [
+      { file: 'share.png', t: 'Tú eliges', d: 'Escoge tu fase, cómo te sientes y qué te ayuda. No se comparte nada más.', alt: 'La hoja Compartir con tu pareja con opciones de cómo te sientes y qué te ayuda, un texto de vista previa y botones para compartir texto, imagen o enlace' },
+      { file: 'partner.png', t: 'Tu pareja ve', d: 'Una página tranquila con ideas para el día. Se abre en cualquier navegador y no necesita la app.', alt: 'La página para la pareja con el título Alguien ha compartido cómo se encuentra, con la fase, los días que faltan para el periodo y varias ideas' },
+    ],
+  },
+  switchSec: {
+    pre: 'Trae tu ',
+    grad: 'historial',
+    lede: 'Cambiar de app no significa empezar de cero. Exporta tus datos allí e importa el archivo en Ovavis. El archivo se lee en tu móvil y no va a ningún otro sitio.',
+    apps: [
+      {
+        name: 'Clue', file: 'ZIP con JSON',
+        steps: [
+          'En Clue, toca More, luego Settings, luego Download my data y después Request data.',
+          'Copia la contraseña que muestra la app. El correo no la incluye.',
+          'Abre el correo de Clue y descarga el archivo. El enlace caduca a las 72 horas.',
+          'En Ovavis, elige el archivo ZIP y escribe la contraseña. Ovavis lo abre en tu móvil.',
+        ],
+        note: 'No hace falta descomprimir nada. El archivo nunca sale de tu móvil. Los nombres de los menús pueden ser distintos en la app de Clue en español.',
+        src: { label: 'Ayuda de Clue en inglés', href: 'https://support.helloclue.com/hc/en-us/articles/17320910724125-How-do-I-get-a-copy-of-my-Clue-data' },
+      },
+      {
+        name: 'Flo', file: 'JSON',
+        steps: [
+          'En Flo, toca tu avatar, luego Ayuda y después Contacto.',
+          'Envía un mensaje en el que pidas una exportación de tus datos en JSON.',
+          'Flo te manda el archivo por correo. Es posible que envíe la contraseña en un segundo correo.',
+          'Flo no indica cuánto tarda.',
+        ],
+        note: 'Si recibes un archivo ZIP, también puedes elegirlo en Ovavis. Los menús pueden cambiar según la versión de la app.',
+        src: { label: 'Ayuda de Flo en inglés', href: 'https://help.flo.health/hc/en-us/articles/360054973811-How-do-I-get-a-copy-of-my-data' },
+      },
+      {
+        name: 'drip', file: 'CSV',
+        steps: [
+          'En drip, abre los ajustes y busca la sección de datos.',
+          'Exporta tus datos. drip te da un archivo CSV.',
+          'Elige Signal como destino y envía el archivo a tu chat Nota para mí.',
+          'Abre ese chat y guarda el archivo en tu móvil.',
+        ],
+        note: 'El nombre del menú de exportación puede variar según la versión. Las preguntas frecuentes de drip describen el camino a través de Signal.',
+        src: { label: 'Preguntas frecuentes de drip, en inglés', href: 'https://dripapp.org/faq.html' },
+      },
+      {
+        name: 'Mensinator', file: 'JSON',
+        steps: [
+          'En Mensinator, abre los ajustes y busca la opción de exportar.',
+          'Exporta tus datos. Mensinator te da un archivo JSON.',
+          'Guarda el archivo en un sitio donde lo encuentres en tu móvil.',
+        ],
+        note: 'El nombre exacto del menú puede variar según la versión.',
+        src: { label: 'Mensinator en F-Droid', href: 'https://fdroid.gitlab.io/jekyll-fdroid/en/packages/com.mensinator.app/' },
+      },
+    ],
+    note: 'Después abre Ovavis y toca la opción de importar desde otra app en la primera pantalla. Si ya usas Ovavis, ve a Tú y abre Restaurar o importar. Ovavis también lee un CSV de cualquier otra app si tiene una columna de fecha y otra de flujo menstrual o periodo.',
+  },
+  install: {
+    h: 'Instala Ovavis en un minuto',
+    lede: 'Ovavis funciona en el navegador y se instala en tu pantalla de inicio. No necesita tienda de aplicaciones.',
+    ios: { h: 'iPhone', steps: ['Abre app.ovavis.com en Safari.', 'Toca el botón Compartir.', 'Toca Añadir a pantalla de inicio.', 'Abre Ovavis desde la pantalla de inicio.'] },
+    android: { h: 'Android', steps: ['Abre app.ovavis.com en Chrome.', 'Toca el botón de menú con tres puntos.', 'Toca Instalar app o Añadir a pantalla de inicio.', 'Abre Ovavis desde la pantalla de inicio.'] },
+    note: 'Los datos de la pestaña del navegador y los de la app en la pantalla de inicio están separados. Usa la app de la pantalla de inicio desde el principio. Guarda de vez en cuando una copia de seguridad en Tú, porque tu móvil tiene la única copia.',
+  },
+  openSource: {
+    h: 'Código abierto, para que lo compruebes',
+    lede: 'No tienes que fiarte de nuestra palabra sobre la privacidad. Todo el código es público en GitHub. Léelo, busca en él llamadas de red y compila la app por tu cuenta.',
+    view: 'Ver el código',
+    issue: 'Informar de un problema',
+  },
+  faq: {
+    h: 'Preguntas',
+    items: [
+      { q: '¿Ovavis envía mis datos a algún sitio?', a: 'No. Todos los datos se quedan en tu móvil. La app no tiene cuenta ni servidor. Después de instalarla, solo consulta su propia dirección para buscar actualizaciones y no envía ningún dato.' },
+      { q: '¿Qué pasa si pierdo el móvil?', a: 'Tu móvil tiene la única copia. Exporta de vez en cuando una copia de seguridad en Tú y guarda el archivo en un lugar seguro. Podrás importarlo en un móvil nuevo.' },
+      { q: '¿Puedo usar Ovavis como anticonceptivo?', a: 'No. Las predicciones son estimaciones. Ovavis no puede evitar un embarazo.' },
+      { q: '¿Puedo traer mis datos de otra app?', a: 'Sí. Ovavis importa archivos de Clue, Flo, drip y Mensinator.', href: '#switch', link: 'Mira cómo exportar desde cada app.' },
+      { q: '¿Puedo compartir cómo me siento con mi pareja?', a: 'Sí, si quieres. La app crea un texto, una imagen o un enlace. Tú eliges qué incluye. El enlace guarda los datos después del símbolo #. Los navegadores nunca envían esa parte a un servidor, así que la web nunca la ve. Cualquiera que tenga el enlace puede leerlo, como con cualquier mensaje que reenvíes.' },
+      { q: '¿Por qué es una app web?', a: 'Se instala desde el navegador, así que no necesitas una cuenta en una tienda de aplicaciones. Funciona en iPhone y Android.' },
+      { q: '¿Por qué debo usar la app de la pantalla de inicio?', a: 'Los datos de la pestaña del navegador y los de la app en la pantalla de inicio están separados. Añade primero Ovavis a la pantalla de inicio y usa solo esa copia.' },
+    ],
+  },
+  footer: {
+    tagline: 'Un registro de periodo privado. Las predicciones son estimaciones y no sirven como anticonceptivos.',
+    github: 'GitHub',
+    roadmap: { label: 'Novedades', href: '/es/updates' },
+    imprint: { label: 'Aviso legal (en inglés)', href: '/imprint' },
+    privacy: { label: 'Privacidad (en inglés)', href: '/privacy' },
+  },
+};
+
+export const dicts: Record<Lang, Dict> = { en, de, es };
