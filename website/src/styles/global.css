@@ -319,3 +319,6 @@ html.motion .reveal.is-in { animation: reveal-in 0.8s var(--ease) var(--reveal-d
   .grad { background: none; color: CanvasText; }
   .btn-primary, .btn-ghost, .glass-pill, .glass-card { border: 1px solid ButtonText; }
 }
+
+/* Long German gradient words wrap on phones. */
+@media (max-width: 480px) { .grad { white-space: normal; } }

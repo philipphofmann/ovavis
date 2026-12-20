@@ -9,7 +9,8 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 - A week strip above the ring selects a day. A swipe on the day card moves to the next or previous day.
 - A day card shows what you logged. For a day with no log it shows the phase, the fertility chance and the symptoms that are likely in that phase.
 - A Coming up card lists symptoms that your history predicts for the next days.
-- Phase explainers. A tap on the phase or About this phase opens a sheet with what happens in your body and what many people notice.
+- Phase explainers. A tap on the phase pill, Tips for today, opens a sheet with what happens in your body, what many people notice and ideas for you. Each idea has a source icon.
+- A Share with partner pill below the day card opens the share sheet.
 - Two ring styles. Glass pills show one pill for each day. Phase arcs show colored arcs.
 - A note that asks for a backup when the last one is old.
 
@@ -63,6 +64,7 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 - A period reminder a set number of days before the predicted start. Browsers differ in what they allow, so Ovavis also shows an in-app banner.
 - Custom reminders with your own title, time and weekdays.
 - Calendar reminders. Export upcoming periods and optional fertile windows as a calendar file. A new export replaces the old one after you import it.
+- Share with partner. Choose the phase, how you feel and what helps, then send a text, an image or a link. The link keeps the data after the # mark, which browsers never send to a server. The partner page at ovavis.com reads the link on the device. See [partner-link.md](partner-link.md).
 - Share a phase card as an image. It shows today's phase, the cycle day and the days to the next period and holds no other data.
 - A doctor report. A one page summary of your cycles, symptoms and notes that you print or save as PDF.
 

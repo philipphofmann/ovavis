@@ -71,6 +71,10 @@ export const released: Release[] = [
     date: '2026-12-20',
     items: [
       {
+        en: { t: 'Shorter source links', d: 'Each tip shows its source as a small chip with the year. Tap it to open the study.' },
+        de: { t: 'Kürzere Quellenangaben', d: 'Jeder Tipp zeigt seine Quelle als kleinen Chip mit Jahr. Tipp darauf, um die Studie zu öffnen.' },
+      },
+      {
         en: { t: 'Tips and sharing on Today', d: 'Two buttons below the day card open the tips for today and the sharing screen for your partner.' },
         de: { t: 'Tipps und Teilen auf Heute', d: 'Zwei Knöpfe unter der Tageskarte öffnen die Tipps für heute und das Teilen mit Partner:in.' },
       },

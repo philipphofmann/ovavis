@@ -24,6 +24,7 @@ export interface Dict {
   switchTo: { label: string; path: string; hreflang: Lang };
   hero: { icon: string; pre: string; grad: string; lede: string; install: string; note: string };
   privacy: { pre: string; grad: string; lede: string; items: Item[] };
+  share: { h: string; lede: string; note: string; phones: Phone[] };
   features: { h: string; lede: string; phones: Phone[]; items: Item[]; noticeStrong: string; notice: string };
   switchSec: { pre: string; grad: string; lede: string; apps: SwitchApp[]; note: string };
   install: { h: string; lede: string; ios: { h: string; steps: string[] }; android: { h: string; steps: string[] }; note: string };
@@ -88,6 +89,15 @@ const en: Dict = {
     ],
     noticeStrong: 'Predictions are estimates.',
     notice: 'Ovavis is not birth control. Do not use it to avoid pregnancy.',
+  },
+  share: {
+    h: "Share with your partner, privately",
+    lede: "Choose what goes in, then send it as text, image or link. Your partner sees only that.",
+    note: "A link keeps the data after the # mark. Browsers never send that part to a server, so only the person who gets the link can read it.",
+    phones: [
+      { file: "share.png", t: "You choose", d: "Pick your phase, how you feel and what helps. Nothing else is shared.", alt: "The Share with partner sheet with chips for how you feel and what helps, a preview text and buttons to share text, image or link" },
+      { file: "partner.png", t: "Your partner sees", d: "A calm page with ideas for the day. It opens in any browser and needs no app.", alt: "The partner page that says Someone shared how they are doing, with the phase, days until the period and ideas" },
+    ],
   },
   switchSec: {
     pre: 'Bring your ',
@@ -230,6 +240,15 @@ const de: Dict = {
     ],
     noticeStrong: 'Die Vorhersagen sind Schätzungen.',
     notice: 'Ovavis ist kein Verhütungsmittel. Nutze es nicht, um eine Schwangerschaft zu vermeiden.',
+  },
+  share: {
+    h: "Mit Partner:in teilen, ganz privat",
+    lede: "Du wählst, was hineinkommt, und schickst es als Text, Bild oder Link. Dein Gegenüber sieht nur das.",
+    note: "Der Link trägt die Daten hinter dem #-Zeichen. Browser senden diesen Teil nie an einen Server. Nur wer den Link bekommt, kann ihn lesen.",
+    phones: [
+      { file: "share.png", t: "Du wählst aus", d: "Such Phase, Gefühl und das, was dir guttut. Mehr wird nicht geteilt.", alt: "Das Blatt Mit Partner:in teilen mit Feldern für Gefühle und was hilft, einem Vorschautext und Schaltflächen für Text, Bild und Link" },
+      { file: "partner.png", t: "Dein Gegenüber sieht", d: "Eine ruhige Seite mit Ideen für den Tag. Sie öffnet sich in jedem Browser und braucht keine App.", alt: "Die Seite für Partner:innen mit dem Titel Jemand teilt mit dir, wie es gerade geht, mit Phase, Tagen bis zur Periode und Ideen" },
+    ],
   },
   switchSec: {
     pre: 'Nimm deinen ',

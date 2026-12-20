@@ -53,13 +53,24 @@ Ovavis is an open source period tracker. It is a progressive web app, so it inst
 
 ## Home ring
 
-The Today screen shows a ring with your cycle day and your phase. Colors mark the period, the follicular phase, the fertile window, ovulation and the luteal phase. Drag along the ring or use the arrow keys to move through any day of the cycle, past or ahead. The day card below shows what you logged, or what the app predicts for that day. A tap on the phase opens a short explainer.
+The Today screen shows a ring with your cycle day and your phase. Colors mark the period, the follicular phase, the fertile window, ovulation and the luteal phase. Drag along the ring or use the arrow keys to move through any day of the cycle, past or ahead. The day card below shows what you logged, or what the app predicts for that day. Two pills below the day card open the Tips for today sheet and the Share with partner sheet. The tips sheet explains the phase and has ideas with a source icon for each study.
 
 <table>
   <tr>
     <td width="33%"><a href="docs/screenshots/today.webp"><img src="docs/screenshots/today.webp" alt="The Today screen with the cycle ring on day 12 in the fertile window and a day card below" width="280"></a><br><sub>Today</sub></td>
     <td width="33%"><a href="docs/screenshots/today-future.webp"><img src="docs/screenshots/today-future.webp" alt="The Today screen with a future day selected on the ring and a Back to today button" width="280"></a><br><sub>A future day</sub></td>
-    <td width="33%"><a href="docs/screenshots/explainer.webp"><img src="docs/screenshots/explainer.webp" alt="The explainer sheet for the fertile window with what many people notice" width="280"></a><br><sub>Phase explainer</sub></td>
+    <td width="33%"><a href="docs/screenshots/explainer.webp"><img src="docs/screenshots/explainer.webp" alt="The Tips for today sheet for the fertile window with what many people notice and ideas for you" width="280"></a><br><sub>Tips for today</sub></td>
+  </tr>
+</table>
+
+## Share with a partner
+
+Share with partner makes a text, an image or a link. You choose what goes in, for example the phase, how you feel and what helps. The link keeps the data after the # mark. Browsers never send that part to a server, so only the person who gets the link can read it. The partner page opens in any browser at ovavis.com and needs no app.
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/screenshots/share.webp"><img src="docs/screenshots/share.webp" alt="The Share with partner sheet with chips for how you feel and what helps, a preview text and buttons to share text, image or link" width="300"></a><br><sub>Choose what to share</sub></td>
+    <td width="50%"><a href="docs/screenshots/partner-page.webp"><img src="docs/screenshots/partner-page.webp" alt="The partner page that says Someone shared how they are doing, with the phase, the days until the period and ideas" width="300"></a><br><sub>What your partner sees</sub></td>
   </tr>
 </table>
 
@@ -148,6 +159,7 @@ You do not need to start over. Export your data from Clue, Flo, drip or Mensinat
 | Phase explainers | Plain language notes for each phase. They say that every body is different. |
 | Custom reminders | Your own title, time and weekdays. |
 | Calendar export | Period and fertile window reminders as a calendar file. |
+| Share with partner | A text, an image or a link with only what you choose. The link keeps its data after the # mark, so no server sees it. |
 | Share a phase card | A card with today's phase and the days to the next period. It holds no other data. |
 | Doctor report | A one page summary of your cycles, symptoms and notes. Print it or save it as PDF. |
 | Tracking options | Choose from 20 categories. Some are off by default. |

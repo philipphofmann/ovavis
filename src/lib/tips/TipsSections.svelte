@@ -36,7 +36,10 @@
       <li>
         <span class="k">{t(c.title)}</span>
         <span>{t(c.body)}</span>
-        <a class="src" href={c.source.url} target="_blank" rel="noopener noreferrer"><span class="src-l">{t("Source")}</span> {c.source.title}, {c.source.year}</a>
+        <a class="src" href={c.source.url} target="_blank" rel="noopener noreferrer" title={c.source.title} aria-label={t("Source") + ", " + c.source.title + ", " + c.source.year}>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 4.5h5.5a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H5ZM19 4.5h-5.5a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H19Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>
+          <span>{t("Source")} {c.source.year}</span>
+        </a>
       </li>
     {/each}
   </ul>
@@ -55,10 +58,12 @@
   li { display: grid; gap: 3px; }
   .k { font-size: 13px; font-weight: 600; color: var(--text-2); }
   q { font-style: normal; color: var(--text); }
-  .src-l { font-weight: 600; }
   .src {
-    display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; font-size: 12px; line-height: 1.35;
-    color: var(--text-3); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -4px 0; font-size: 12.5px; font-weight: 540;
+    color: var(--text-2); text-decoration: none; white-space: nowrap;
   }
+  .src span { padding: 3px 10px 3px 0; }
+  .src svg { flex: none; }
+  .src:hover span, .src:focus-visible span { text-decoration: underline; text-underline-offset: 3px; }
   .doc { margin: 0; font-size: 13px; line-height: 1.4; color: var(--text-2); }
 </style>

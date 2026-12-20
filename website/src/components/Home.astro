@@ -120,6 +120,24 @@ const navItems = [
         </div>
       </section>
 
+      <section id="share">
+        <div class="wrap share">
+          <div class="section-head" data-reveal>
+            <h2>{d.share.h}</h2>
+            <p>{d.share.lede}</p>
+            <p>{d.share.note}</p>
+          </div>
+          <div class="share-phones">
+            {d.share.phones.map((p) => (
+              <figure class="phone" data-reveal>
+                <img src={shots + p.file} width="720" height="1561" alt={p.alt} loading="lazy" />
+                <figcaption><strong>{p.t}</strong>{p.d}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="switch">
         <div class="wrap">
           <div class="section-head" data-reveal>
@@ -230,6 +248,15 @@ const navItems = [
     <style is:global>
       .lang-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: var(--ink-soft); font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 999px; }
       .lang-link:hover { color: var(--ink); }
+      .share-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 640px; }
+      .share-phones .phone { flex: none; }
+      .share-phones .phone figcaption { font-size: 14.5px; }
+      .share-phones .phone figcaption strong { font-size: 16px; }
+      @media (min-width: 960px) {
+        .share { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+        .share .section-head { margin-bottom: 0; }
+      }
+      @media (min-width: 640px) { .share-phones { gap: 36px; } .share-phones .phone figcaption { font-size: 15.5px; } .share-phones .phone figcaption strong { font-size: 18px; } }
       @media (min-width: 960px) {
         .phones { grid-template-columns: repeat(4, 1fr); gap: 28px; }
         .phone:nth-child(4) { margin-top: 48px; }
