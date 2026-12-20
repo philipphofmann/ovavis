@@ -169,9 +169,9 @@
         <p class="preview">{empty ? t("Choose at least one item.") : text}</p>
 
         <div class="acts">
-          <button class="s-btn primary block" disabled={busy || empty} onclick={shareMessage}>{t("Share text")}</button>
+          <button class="s-btn primary block" disabled={busy || empty} onclick={shareLink}>{t("Share link")}</button>
+          <button class="s-btn block" disabled={busy || empty} onclick={shareMessage}>{t("Share text")}</button>
           <button class="s-btn block" disabled={busy || empty} onclick={shareImage}>{t("Share image")}</button>
-          <button class="s-btn block" disabled={busy || empty} onclick={shareLink}>{t("Share link")}</button>
         </div>
         <p class={msg ? (msg.ok ? "s-ok" : "s-err") : "s-hint"} role="status">{msg?.text ?? ""}</p>
       </div>
