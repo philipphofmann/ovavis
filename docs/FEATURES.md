@@ -12,7 +12,6 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 - Phase explainers. A tap on the phase pill, Tips for today, opens a sheet with what happens in your body, what many people notice and ideas for you. Each idea has a source icon.
 - A Share with partner pill below the day card opens the share sheet.
 - Two ring styles. Glass pills show one pill for each day. Phase arcs show colored arcs.
-- A note that asks for a backup when the last one is old.
 
 ## Logging
 
@@ -83,7 +82,8 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 - A generic CSV import for any app with a date column and a flow or period column.
 - Restore from an Ovavis backup.
 - Export an encrypted backup, plain JSON or CSV.
-- A backup reminder that asks after a set number of days.
+- A backup reminder after a set number of days, 30 by default. A dot on the You tab shows it, and with reminders on, a notification too.
+- The backup section shows when the last backup was.
 
 ## Privacy and security
 

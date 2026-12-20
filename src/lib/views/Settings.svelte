@@ -3,6 +3,8 @@
   import { APP_NAME } from "../brand";
   import { t, i18n, type LangSetting } from "../i18n/index.svelte";
   import { today } from "../core/dates";
+  import { backupDue } from "../ui/backupDue";
+  import { daysSinceBackup } from "../notify/backup";
   import { BackupError, APP_ID, backupNeedsPassphrase, makeBackup, readBackup, toCSV, type AppData } from "../core/backup";
   import type { Mode } from "../core/model";
   import { parseForeign, ImportTooLargeError } from "../import/index";
@@ -221,6 +223,12 @@
   const themeChoice = $derived(parseTheme(app.extra("theme")));
   const langs: { id: LangSetting; label: string }[] = [{ id: "auto", label: "Automatic" }, { id: "en", label: "English" }, { id: "de", label: "Deutsch" }];
   const hasDays = $derived(Object.keys(app.days).length > 0);
+  const overdue = $derived(backupDue());
+  const lastText = $derived.by(() => {
+    const n = daysSinceBackup(s.lastExportAt);
+    if (n === null) return t("No backup yet");
+    return n === 0 ? t("Last backup today") : n === 1 ? t("Last backup yesterday") : t("Last backup {n} days ago", { n });
+  });
 </script>
 
 <header><h1 class="display">{t("You")}</h1></header>
@@ -267,8 +275,8 @@
             {#if persistMsg}<p class="s-hint" role="status">{persistMsg}</p>{/if}
           </div>
         </details>
-        <details class="s-fold" id="backup">
-          <summary><span class="t">{t("Backup")}</span><span class="st">{s.lastExportAt ? t("Last {date}", { date: fmtTs(s.lastExportAt, "short") }) : hasDays ? t("Not saved yet") : t("No data yet")}</span></summary>
+        <details class="s-fold" class:due={overdue} id="backup">
+          <summary><span class="t">{t("Backup")}</span><span class="st">{hasDays ? lastText : t("No data yet")}</span></summary>
           <div class="s-body">
             <p class="s-hint">
               {#if s.lastExportAt}{t("Last backup on {date}.", { date: fmtTs(s.lastExportAt, "long") })}
@@ -395,7 +403,7 @@
           <input type="checkbox" role="switch" checked={s.showTips} onchange={(e) => app.updateSettings({ showTips: e.currentTarget.checked })} />
         </label>
         <Stepper label={t("Period reminder")} hint={t("Days before the predicted start")} value={s.reminderLeadDays} min={0} max={7} unit={s.reminderLeadDays === 1 ? t("day") : t("days")} onchange={(v) => app.updateSettings({ reminderLeadDays: v })} />
-        <Stepper label={t("Backup reminder")} hint={t("Days after the last backup")} value={s.backupNudgeDays} min={7} max={180} step={7} unit={t("days")} onchange={(v) => app.updateSettings({ backupNudgeDays: v })} />
+        <Stepper label={t("Backup reminder")} hint={t("Days after the last backup. Sets the dot on You and the notification.")} value={s.backupNudgeDays} min={7} max={180} step={7} unit={t("days")} onchange={(v) => app.updateSettings({ backupNudgeDays: v })} />
       </div>
     </Glass>
   </section>
@@ -463,6 +471,8 @@
   h2 { margin: 0 4px; font-size: 15px; font-weight: 650; color: var(--text-2); display: flex; align-items: center; gap: 10px; }
   h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
   .stack { display: grid; gap: 14px; }
+  .s-fold.due > summary { background: color-mix(in srgb, var(--apricot) 12%, transparent); }
+  .s-fold.due > summary .st { color: var(--apricot-t); font-weight: 600; }
   .btns { display: flex; flex-wrap: wrap; gap: 10px; }
   p { margin: 0; }
   .name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }

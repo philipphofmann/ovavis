@@ -71,6 +71,10 @@ export const released: Release[] = [
     date: '2026-12-20',
     items: [
       {
+        en: { t: 'Quieter backup reminder', d: 'The backup hint left Today. A dot on You shows when a backup is due, and with reminders on, a notification asks about once a month. Notifications show the Ovavis logo in the status bar.' },
+        de: { t: 'Leiserer Backup-Hinweis', d: 'Der Backup-Hinweis ist nicht mehr auf Heute. Ein Punkt auf Du zeigt, wann ein Backup fällig ist, und mit Erinnerungen fragt etwa einmal im Monat eine Mitteilung. Mitteilungen zeigen das Ovavis-Logo in der Statusleiste.' },
+      },
+      {
         en: { t: 'Shorter source links', d: 'Each tip shows its source as a small chip with the year. Tap it to open the study.' },
         de: { t: 'Kürzere Quellenangaben', d: 'Jeder Tipp zeigt seine Quelle als kleinen Chip mit Jahr. Tipp darauf, um die Studie zu öffnen.' },
       },

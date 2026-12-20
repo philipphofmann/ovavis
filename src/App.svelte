@@ -20,9 +20,29 @@
   const testHost = location.hostname.startsWith("test.");
   app.tab = (q.get("view") as Tab) ?? "today";
 
+  // True when reminders are on. The plan then holds the backup reminder. It changes when the user turns reminders on or off.
+  let notifyOn = $state(false);
+  async function readNotifyOn(): Promise<void> {
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      const ps = (reg as (ServiceWorkerRegistration & { periodicSync?: { getTags(): Promise<string[]> } }) | undefined)?.periodicSync;
+      notifyOn = typeof Notification !== "undefined" && Notification.permission === "granted" && !!ps && (await ps.getTags()).includes("reminders");
+    } catch { notifyOn = false; }
+  }
+
   onMount(async () => {
     await app.init(DB_NAME, DEMO ? demoEntries : undefined);
     if (q.has("log")) app.editing = app.today;
+    if (q.has("anchor") && app.tab === "settings") void app.openYou(q.get("anchor") ?? undefined);
+    void readNotifyOn();
+    window.addEventListener("notify-changed", () => void readNotifyOn());
+    // A tapped notification asks an open window to show its target.
+    navigator.serviceWorker?.addEventListener("message", (e) => {
+      const d = e.data as { type?: string; url?: string } | null;
+      if (d?.type !== "OPEN_URL" || !d.url || app.status !== "unlocked") return;
+      const p = new URLSearchParams(d.url.replace(/^\?/, ""));
+      if (p.get("view") === "settings") void app.openYou(p.get("anchor") ?? undefined);
+    });
     // Demo flags for design checks: ?demo&mode=conceive&pill
     if (DEMO && app.status === "unlocked") {
       const mode = q.get("mode");
@@ -31,6 +51,9 @@
       if (th) await app.setExtra("theme", th);
       const bgq = q.get("bg");
       if (bgq) await app.setExtra("bg", bgq);
+      // ?backupage=12 sets the last backup to 12 days ago and the backup hint to 7 days. The hint is off in the demo otherwise.
+      const age = q.get("backupage");
+      if (age) await app.updateSettings({ lastExportAt: Date.now() - Number(age) * 86_400_000, backupNudgeDays: 7 });
       const ring = q.get("ring");
       if (ring) await app.setExtra("ringStyle", ring);
       if (q.has("pill")) await app.setExtra("pill", { enabled: true, type: "21+7", start: addDays(app.today, -9), time: "08:00" });
@@ -47,7 +70,11 @@
     if (app.status === "unlocked") {
       app.predictions;
       app.settings.reminderLeadDays;
-      syncPlan(app).catch(() => {});
+      app.settings.lastExportAt;
+      app.settings.backupNudgeDays;
+      app.today;
+      const hasDays = Object.keys(app.days).length > 0;
+      syncPlan({ predictions: app.predictions, settings: app.settings, extras: app.extras, backup: { on: notifyOn, hasDays } }).catch(() => {});
     } else if (app.status === "new") {
       clearPlan().catch(() => {});
     }

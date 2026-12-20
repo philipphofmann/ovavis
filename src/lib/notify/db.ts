@@ -6,10 +6,14 @@ export type ISODate = string;
  * One notification. Items from custom reminders also have an id and a time "HH:MM".
  * Birth control and period items have neither. They are due all day.
  */
-export interface PlanItem { date: ISODate; title: string; body: string; id?: string; time?: string }
+export interface PlanItem { date: ISODate; title: string; body: string; id?: string; time?: string; once?: boolean; url?: string }
 
-/** The key of an item in the plan and in the shown marks. One item per date, or per date and reminder. */
-export function itemKey(i: { date: ISODate; id?: string }): string { return i.id ? i.date + "#" + i.id : i.date; }
+/**
+ * The key of an item in the plan and in the shown marks. One item per date, or per date and reminder.
+ * An item with once set has one mark for its id, whatever its date. The backup reminder uses this, so it shows once per backup state.
+ * url is the page the notification opens, for example "?view=settings".
+ */
+export function itemKey(i: { date: ISODate; id?: string; once?: boolean }): string { return i.once && i.id ? "once#" + i.id : i.id ? i.date + "#" + i.id : i.date; }
 
 const DB = "cycle-notify";
 

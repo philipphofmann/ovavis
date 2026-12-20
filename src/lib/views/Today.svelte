@@ -17,7 +17,6 @@
   import { chanceOf, chanceWord, periodLine } from "../home/lines";
   import PhaseExplainer from "../phases/PhaseExplainer.svelte";
   import PartnerSheet from "../share/PartnerSheet.svelte";
-  import { DEMO } from "../demo";
   import { explainerFor } from "../phases/explain";
   import { topicsOfTags } from "../tips/tips";
 
@@ -99,10 +98,6 @@
   const banner = $derived.by(() => {
     const d = app.todayInfo.daysUntilPeriod;
     if (d != null && d > 0 && d <= app.settings.reminderLeadDays) return { kind: "period", text: d === 1 ? t("Period may start in a day") : t("Period may start in {n} days", { n: d }) };
-    const last = app.settings.lastExportAt;
-    const n = app.settings.backupNudgeDays;
-    // The demo has no data worth a backup, so it shows no backup hint.
-    if (!DEMO && Object.keys(app.days).length > 0 && (!last || Date.now() - last > n * 86_400_000)) return { kind: "backup", text: t("Save a backup in You") };
     return null;
   });
 </script>
@@ -197,7 +192,7 @@
 {#if tipsOpen && tipTopics.length}<PhaseExplainer phase={info.phase} topics={tipTopics} onclose={() => (tipsOpen = false)} />{/if}
 
 {#if banner}
-  <button class="nudge" class:period={banner.kind === "period"} onclick={() => banner.kind === "backup" ? app.openYou("backup") : (app.editing = app.today)}><i></i>{banner.text}</button>
+  <button class="nudge" class:period={banner.kind === "period"} onclick={() => (app.editing = app.today)}><i></i>{banner.text}</button>
 {/if}
 
 <div class="cards">

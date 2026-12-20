@@ -76,7 +76,9 @@ async function showDue(): Promise<void> {
       body: item.body,
       tag: "reminder-" + itemKey(item),
       icon: "icons/icon-192.png",
-      badge: "icons/icon-192.png",
+      // Android draws the badge as a silhouette from its alpha. It needs a white glyph on a transparent background.
+      badge: "icons/badge-96.png",
+      data: { url: item.url ?? "" },
     });
     await markShown(itemKey(item));
   }
@@ -91,7 +93,13 @@ self.addEventListener("notificationclick", (e) => {
   e.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     const open = all.find((c) => c.url.startsWith(self.registration.scope)) ?? all[0];
-    if (open) { await open.focus(); return; }
-    await self.clients.openWindow(self.registration.scope);
+    const url = (e.notification.data as { url?: string } | null)?.url ?? "";
+    if (open) {
+      // Tell the page to show the target. A reload would lock the app again.
+      if (url) open.postMessage({ type: "OPEN_URL", url });
+      await open.focus();
+      return;
+    }
+    await self.clients.openWindow(self.registration.scope + url);
   })());
 });

@@ -4,6 +4,7 @@ import { clearAll, readPlan, readShown, writePlan, type PlanItem } from "./db";
 import { EXTRA_KEY, parseConfig, reminderDates } from "../contraception/contraception";
 import { CUSTOM_KEY, customPlanItems, parseReminders } from "./custom";
 import { itemKey } from "./db";
+import { backupDueDate } from "./backup";
 
 export type { PlanItem } from "./db";
 
@@ -13,18 +14,31 @@ export const DEFAULT_BODY = "Check your app";
  * Neutral text in the app language. The service worker imports this file, so it cannot import the i18n module.
  * It reads the language the same way i18n does. The same German text is also in i18n/de/settings.ts for the test notification.
  */
-export function planText(): { title: string; body: string } {
+function planLang(): "en" | "de" {
   let lang = "";
   try { lang = localStorage.getItem("lang") ?? ""; } catch { /* no storage */ }
-  if (lang !== "en" && lang !== "de") lang = typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
-  return lang === "de" ? { title: "Kurzer Hinweis", body: "Schau in deine App" } : { title: DEFAULT_TITLE, body: DEFAULT_BODY };
+  if (lang === "en" || lang === "de") return lang;
+  return typeof navigator !== "undefined" && navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
 }
+export function planText(): { title: string; body: string } {
+  return planLang() === "de" ? { title: "Kurzer Hinweis", body: "Schau in deine App" } : { title: DEFAULT_TITLE, body: DEFAULT_BODY };
+}
+/** The backup reminder may name the backup. It says nothing about health. */
+export function backupText(): { title: string; body: string } {
+  return planLang() === "de"
+    ? { title: "Zeit für ein Backup", body: "Sichere eine Kopie deiner Daten im Tab Du." }
+    : { title: "Time for a backup", body: "Save a copy of your data in You." };
+}
+/** The page a backup notification opens. App.svelte reads view and anchor. */
+export const BACKUP_URL = "?view=settings&anchor=backup";
 /** A reminder that is more than this many days late is dropped. */
 export const MAX_LATE_DAYS = 1;
 
 interface Source {
   predictions: { start: ISODate }[];
-  settings: { reminderLeadDays: number };
+  settings: { reminderLeadDays: number; lastExportAt?: number; backupNudgeDays?: number };
+  /** Set when notifications are on. The plan then holds a backup reminder. hasDays is true when the user has logged days. */
+  backup?: { on: boolean; hasDays: boolean };
   /** Feature data. The birth control setting adds dated reminders with the same neutral text. */
   extras?: Record<string, unknown>;
 }
@@ -50,11 +64,12 @@ export function buildPlan(
 
 /**
  * Plan items that are due and not shown yet. A period or birth control item is due today or up to MAX_LATE_DAYS late.
- * A custom reminder is due on its day once nowTime ("HH:MM") has passed its time. It is never late.
+ * A once item is due on its day or later. A custom reminder is due on its day once nowTime ("HH:MM") has passed its time. It is never late.
  */
 export function dueItems(plan: PlanItem[], shown: Set<string>, now: ISODate, nowTime = "23:59"): PlanItem[] {
   return plan.filter((i) => {
     if (shown.has(itemKey(i))) return false;
+    if (i.once) return i.date <= now;
     if (i.id) return i.date === now && (i.time ?? "00:00") <= nowTime;
     return i.date <= now && diffDays(i.date, now) <= MAX_LATE_DAYS;
   });
@@ -71,6 +86,11 @@ export async function syncPlan(source: Source, now: ISODate = localToday()): Pro
   }
   // Custom reminders keep the user's own title and may share a date.
   plan.push(...customPlanItems(parseReminders(source.extras?.[CUSTOM_KEY]), now));
+  // The backup reminder. Its id holds the last backup time, so a new backup allows a new reminder.
+  if (source.backup?.on) {
+    const date = backupDueDate(source.settings.lastExportAt, source.settings.backupNudgeDays ?? 30, source.backup.hasDays, now);
+    if (date) plan.push({ date, ...backupText(), id: "backup-" + (source.settings.lastExportAt ?? 0), once: true, url: BACKUP_URL });
+  }
   plan.sort((a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? ""));
   await writePlan(plan, addDays(now, -30));
   return plan;

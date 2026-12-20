@@ -43,6 +43,7 @@
       if (!ps) return void (msg = { ok: false, text: t("Permission granted. This browser has no periodic sync, so the app cannot remind you in the background.") });
       await ps.register("reminders", { minInterval: 12 * 60 * 60 * 1000 });
       await refresh();
+      window.dispatchEvent(new Event("notify-changed"));
       msg = { ok: true, text: registered ? t("Reminders are on. Chrome checks about once a day.") : t("Chrome did not register the check. Install the app to the Home Screen and try again.") };
     } catch {
       msg = { ok: false, text: t("The browser refused. Install the app to the Home Screen and try again.") };
@@ -55,6 +56,7 @@
     const ps = (r as (ServiceWorkerRegistration & { periodicSync?: { unregister(tag: string): Promise<void> } }) | null)?.periodicSync;
     try { await ps?.unregister("reminders"); } catch { /* nothing to remove */ }
     await refresh();
+    window.dispatchEvent(new Event("notify-changed"));
     msg = { ok: true, text: t("Reminders are off.") };
   }
 
@@ -63,7 +65,7 @@
     const r = await reg();
     if (!r || perm !== "granted") return void (msg = { ok: false, text: t("Allow notifications first.") });
     try {
-      await r.showNotification(t(DEFAULT_TITLE), { body: t(DEFAULT_BODY), tag: "test", icon: "icons/icon-192.png" });
+      await r.showNotification(t(DEFAULT_TITLE), { body: t(DEFAULT_BODY), tag: "test", icon: "icons/icon-192.png", badge: "icons/badge-96.png" });
       msg = { ok: true, text: t("Test notification sent.") };
     } catch { msg = { ok: false, text: t("The browser could not show a notification.") }; }
   }

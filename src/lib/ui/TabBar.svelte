@@ -5,7 +5,9 @@
 <script lang="ts">
   import Glass from "./Glass.svelte";
   import { t } from "../i18n/index.svelte";
+  import { backupDue } from "./backupDue";
   let { tab = $bindable() }: { tab: Tab } = $props();
+  const due = $derived(backupDue());
   const items: { id: Tab; label: string; icon: string }[] = [
     { id: "today", label: "Today", icon: "M12 3a9 9 0 1 0 9 9M12 7v5l3 2" },
     { id: "calendar", label: "Calendar", icon: "M4 7h16M4 7v12h16V7M8 3v4M16 3v4M8 12h2M14 12h2M8 16h2" },
@@ -18,8 +20,11 @@
   <Glass strong radius="999px" pad="6px">
     <div class="row">
       {#each items as it}
-        <button class:on={tab === it.id} aria-current={tab === it.id ? "page" : undefined} onclick={() => (tab = it.id)}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={it.icon} /></svg>
+        <button class:on={tab === it.id} aria-current={tab === it.id ? "page" : undefined} aria-label={it.id === "settings" && due ? t("You, backup due") : undefined} onclick={() => (tab = it.id)}>
+          <span class="ic">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={it.icon} /></svg>
+            {#if it.id === "settings" && due}<i class="dot" aria-hidden="true"></i>{/if}
+          </span>
           <span>{t(it.label)}</span>
         </button>
       {/each}
@@ -37,5 +42,7 @@
     font-size: 11.5px; font-weight: 560; transition: color 0.2s, background 0.25s;
   }
   button.on { color: var(--text); background: rgba(var(--wh), 0.12); }
+  .ic { position: relative; display: grid; }
+  .dot { position: absolute; top: -1px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--apricot); }
   svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 </style>

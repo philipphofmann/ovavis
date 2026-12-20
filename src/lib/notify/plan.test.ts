@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { buildPlan, clearPlan, dueItems, readPlan, syncPlan } from "./plan";
-import { markShown, readShown } from "./db";
+import { itemKey, markShown, readShown } from "./db";
 
 describe("buildPlan", () => {
   const preds = [{ start: "2026-01-10" }, { start: "2026-02-07" }, { start: "2026-03-07" }];
@@ -38,6 +38,41 @@ describe("dueItems", () => {
     expect(dueItems(plan, new Set(), "2026-01-09").map((i) => i.date)).toEqual(["2026-01-08", "2026-01-09"]);
     expect(dueItems(plan, new Set(["2026-01-08"]), "2026-01-09").map((i) => i.date)).toEqual(["2026-01-09"]);
     expect(dueItems(plan, new Set(), "2026-01-20")).toEqual([]);
+  });
+});
+
+describe("backup reminder", () => {
+  const day = (iso: string) => new Date(iso + "T12:00:00").getTime();
+  const base = { predictions: [], settings: { reminderLeadDays: 3, backupNudgeDays: 30, lastExportAt: day("2026-05-01") } };
+  const on = { on: true, hasDays: true };
+  it("is due on the last backup plus the nudge days", async () => {
+    const p = await syncPlan({ ...base, backup: on }, "2026-05-10");
+    expect(p).toHaveLength(1);
+    expect(p[0]).toMatchObject({ date: "2026-05-31", title: "Time for a backup", body: "Save a copy of your data in You.", once: true });
+    expect(p[0].url).toContain("view=settings");
+  });
+  it("is due today when the backup is late or missing", async () => {
+    expect((await syncPlan({ ...base, backup: on }, "2026-08-01"))[0].date).toBe("2026-08-01");
+    const none = { ...base, settings: { ...base.settings, lastExportAt: undefined } };
+    expect((await syncPlan({ ...none, backup: on }, "2026-08-01"))[0].date).toBe("2026-08-01");
+  });
+  it("adds nothing when notifications are off or there are no days", async () => {
+    expect(await syncPlan({ ...base }, "2026-08-01")).toEqual([]);
+    expect(await syncPlan({ ...base, backup: { on: false, hasDays: true } }, "2026-08-01")).toEqual([]);
+    expect(await syncPlan({ ...base, backup: { on: true, hasDays: false } }, "2026-08-01")).toEqual([]);
+  });
+  it("is not due before the nudge days pass", async () => {
+    const p = await syncPlan({ ...base, backup: on }, "2026-05-10");
+    expect(dueItems(p, new Set(), "2026-05-10")).toEqual([]);
+    expect(dueItems(p, new Set(), "2026-06-20")).toHaveLength(1);
+  });
+  it("shows once per backup state, whatever the date", async () => {
+    const [a] = await syncPlan({ ...base, backup: on }, "2026-08-01");
+    expect(dueItems([a], new Set([itemKey(a)]), "2026-08-01")).toEqual([]);
+    const [b] = await syncPlan({ ...base, backup: on }, "2026-08-02");
+    expect(itemKey(b)).toBe(itemKey(a));
+    const [c] = await syncPlan({ ...base, settings: { ...base.settings, lastExportAt: day("2026-08-02") }, backup: on }, "2026-08-02");
+    expect(itemKey(c)).not.toBe(itemKey(a));
   });
 });
 

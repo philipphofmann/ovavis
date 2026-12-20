@@ -9,7 +9,6 @@ export const core: Record<string, string> = {
   "Heavy flow": "Starke Blutung",
   "Period may start in a day": "Die Periode beginnt vielleicht morgen",
   "Period may start in {n} days": "Die Periode beginnt vielleicht in {n} Tagen",
-  "Save a backup in You": "Speichere ein Backup im Tab Du",
   "Log {date}": "Eintragen für {date}",
   "Edit today": "Heute bearbeiten",
   "Back to today": "Zurück zu heute",

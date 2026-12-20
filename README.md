@@ -164,7 +164,7 @@ You do not need to start over. Export your data from Clue, Flo, drip or Mensinat
 | Doctor report | A one page summary of your cycles, symptoms and notes. Print it or save it as PDF. |
 | Tracking options | Choose from 20 categories. Some are off by default. |
 | Lock | A passphrase or a passkey locks the data. |
-| Backups | Export an encrypted backup, plain JSON or CSV. A reminder asks for a new backup. |
+| Backups | Export an encrypted backup, plain JSON or CSV. A dot on You and a monthly notification ask for a new backup. |
 | Offline use | The app loads once and then works without a connection. |
 | Gestures | Swipe days, scrub the cycle chart, hold a calendar day and drag to mark a period. |
 | Accessibility | Large touch targets, visible focus rings and support for reduced motion. |
