@@ -71,6 +71,10 @@ export const released: Release[] = [
     date: '2026-12-20',
     items: [
       {
+        en: { t: 'Tips and sharing on Today', d: 'Two buttons below the day card open the tips for today and the sharing screen for your partner.' },
+        de: { t: 'Tipps und Teilen auf Heute', d: 'Zwei Knöpfe unter der Tageskarte öffnen die Tipps für heute und das Teilen mit Partner:in.' },
+      },
+      {
         en: { t: 'Share with your partner', d: 'Choose what to share, such as your phase, how you feel and what helps you. Send it as text, as an image or as a link. The link keeps the data after the # mark, which browsers do not send to any server.' },
         de: { t: 'Mit Partner:in teilen', d: 'Wähle, was du teilst, etwa deine Phase, wie du dich fühlst und was dir hilft. Schick es als Text, als Bild oder als Link. Der Link legt die Daten hinter dem #-Zeichen ab, und Browser schicken diesen Teil an keinen Server.' },
       },
