@@ -90,6 +90,31 @@ export const later: Entry[] = [
 
 export const released: Release[] = [
   {
+    date: '2026-12-29',
+    items: [
+      {
+        en: { t: 'Late periods', d: 'When your period does not start on the expected day, Ovavis shows how many days it is late.' },
+        de: { t: 'Verspätete Periode', d: 'Beginnt deine Periode nicht am erwarteten Tag, zeigt Ovavis, seit wie vielen Tagen sie überfällig ist.' },
+        es: { t: 'Retrasos del periodo', d: 'Si tu periodo no empieza el día previsto, Ovavis muestra cuántos días de retraso lleva.' },
+      },
+      {
+        en: { t: 'Safer backup restore', d: 'Replace now keeps your data when an import fails, and removes old settings when it succeeds.' },
+        de: { t: 'Sicherere Wiederherstellung', d: 'Ersetzen behält jetzt deine Daten, wenn ein Import fehlschlägt, und entfernt alte Einstellungen, wenn er gelingt.' },
+        es: { t: 'Restauración más segura', d: 'Reemplazar ahora conserva tus datos si la importación falla y elimina los ajustes antiguos si termina bien.' },
+      },
+      {
+        en: { t: 'Passkey stays on', d: 'Your passkey keeps working when you change your passphrase.' },
+        de: { t: 'Passkey bleibt aktiv', d: 'Dein Passkey funktioniert weiter, wenn du deine Passphrase änderst.' },
+        es: { t: 'La llave de acceso sigue activa', d: 'Tu llave de acceso sigue funcionando cuando cambias la frase de contraseña.' },
+      },
+      {
+        en: { t: 'Smaller fixes', d: 'The symptom forecast works with a long history, the fertile window is rounded at month edges, and Today moves on after midnight.' },
+        de: { t: 'Kleinere Korrekturen', d: 'Die Symptomvorhersage funktioniert auch bei langem Verlauf, das fruchtbare Fenster ist an Monatsgrenzen abgerundet und Heute springt nach Mitternacht weiter.' },
+        es: { t: 'Pequeñas correcciones', d: 'La previsión de síntomas funciona con un historial largo, la ventana fértil se redondea al cambiar de mes y Hoy avanza pasada la medianoche.' },
+      },
+    ],
+  },
+  {
     date: '2026-12-20',
     items: [
       {
