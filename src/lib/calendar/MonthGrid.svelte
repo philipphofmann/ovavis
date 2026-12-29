@@ -33,8 +33,9 @@
         logged: info.phase === "period" && !info.predicted,
         pred: info.phase === "period" && info.predicted,
         band: b,
-        bandL: b && (col === 0 || !band(addDays(d, -1))),
-        bandR: b && (col === 6 || !band(addDays(d, 1))),
+        // The band also closes at the first and last day of the month, where the row stops.
+        bandL: b && (col === 0 || i === 0 || !band(addDays(d, -1))),
+        bandR: b && (col === 6 || i === count - 1 || !band(addDays(d, 1))),
         ovu: app.settings.showFertility && info.phase === "ovulation",
         mark: !!e && (e.tags.length > 0 || !!e.note),
         today: d === app.today,
