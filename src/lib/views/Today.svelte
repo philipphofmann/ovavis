@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from "svelte";
   import { app } from "../state/app.svelte";
   import { t, fmtDay } from "../i18n/index.svelte";
   import { addDays, diffDays, type ISODate } from "../core/dates";
@@ -23,6 +24,17 @@
   /** The day the screen shows. It starts at today. */
   let selected = $state<ISODate>(app.today);
   let stripStart = $state<ISODate>(addDays(app.today, -3));
+
+  // After midnight, a screen that showed today moves on to the new day.
+  let shownToday = app.today;
+  $effect(() => {
+    const now = app.today;
+    untrack(() => {
+      if (now === shownToday) return;
+      if (selected === shownToday) { select(now); stripStart = addDays(now, -3); }
+      shownToday = now;
+    });
+  });
 
   const week = $derived(Array.from({ length: 7 }, (_, i) => addDays(stripStart, i)));
   /** True while the phase explainer sheet is open. */
@@ -178,11 +190,13 @@
 </Glass>
 </div>
 
-{#if !pregnant && isToday && explainerFor(info.phase)}
+{#if !pregnant && isToday && (explainerFor(info.phase) || info.phase === "late")}
   <div class="actions">
-    <button class="pill" onclick={() => (tipTopics.length ? (tipsOpen = true) : (explaining = true))} aria-haspopup="dialog">
-      <i style:background={PHASE_COLOR[info.phase]}></i>{app.settings.showTips ? t("Tips for today") : t("About this phase")}
-    </button>
+    {#if explainerFor(info.phase) || tipTopics.length}
+      <button class="pill" onclick={() => (tipTopics.length ? (tipsOpen = true) : (explaining = true))} aria-haspopup="dialog">
+        <i style:background={PHASE_COLOR[info.phase]}></i>{app.settings.showTips ? t("Tips for today") : t("About this phase")}
+      </button>
+    {/if}
     <button class="pill" onclick={() => (sharing = true)} aria-haspopup="dialog"><i class="share"></i>{t("Share with partner")}</button>
   </div>
 {/if}
@@ -206,7 +220,7 @@
   header { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 36px; margin-bottom: 8px; }
   .date { color: var(--text-2); font-size: 15px; font-weight: 520; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .back {
-    flex: none; min-height: 36px; padding: 0 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    flex: none; min-height: 44px; margin: -4px 0; padding: 0 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
     border: 1px solid var(--glass-edge); background: var(--glass-fill-strong); color: var(--text);
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   }

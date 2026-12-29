@@ -5,6 +5,7 @@ This file lists what Ovavis does, grouped by area. The [README](../README.md) ha
 ## Today
 
 - A ring with the cycle day, the phase and the days to the next period. Colors mark the period, the follicular phase, the fertile window, ovulation and the luteal phase.
+- When a period does not start on the expected day, the app shows how many days it is late. Predictions start again with the following cycle or when you log the period.
 - Drag along the ring to see any day of the cycle. On a keyboard, focus the ring and use the arrow keys. A Back to today button returns you.
 - A week strip above the ring selects a day. A swipe on the day card moves to the next or previous day.
 - A day card shows what you logged. For a day with no log it shows the phase, the fertility chance and the symptoms that are likely in that phase.

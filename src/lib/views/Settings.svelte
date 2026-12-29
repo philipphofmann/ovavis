@@ -60,7 +60,7 @@
     if (newPass !== newPass2) return void (passMsg = { ok: false, text: t("The two passphrases differ.") });
     try {
       await app.setPassphrase(newPass);
-      hasKey = false;
+      hasKey = app.hasPasskey;
       keyMsg = null;
       passMsg = { ok: true, text: hasPass ? t("Passphrase changed.") : t("Passphrase set. The app asks for it after you lock it.") };
       hasPass = true;

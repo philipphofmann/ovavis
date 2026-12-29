@@ -72,6 +72,8 @@
   .cell.on { outline: 2px solid var(--text); outline-offset: 1px; }
   .cell:focus-visible { outline: 2px solid var(--iris-t); outline-offset: 1px; }
   .pain { display: flex; gap: 2px; }
+  /* A 44 px tall touch area. The column sets the width. */
+  .cell::after { content: ""; position: absolute; inset: -5px 0; }
   .pain i, .dots i { width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(20,10,30,0.55); display: block; }
   .readout { margin-top: 10px; }
   .readout :global(.glass) { display: grid; gap: 1px; }

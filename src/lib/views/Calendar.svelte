@@ -51,7 +51,7 @@
     const info = app.info(d);
     const e = app.days[d];
     let phase = info.phase === "unknown" ? "" : PHASE_LABEL[info.phase];
-    if (phase && (info.predicted || (d > app.today && info.phase !== "period"))) phase = t("{phase}, predicted", { phase });
+    if (phase && (info.predicted || (d > app.today && info.phase !== "period" && info.phase !== "late"))) phase = t("{phase}, predicted", { phase });
     const tags = (e?.tags ?? []).map((id) => tagLabel(id, app.customTags));
     return { title: fmtDay(d, { weekday: "long", day: "numeric", month: "long" }), phase, flow: e?.flow ? flowLabel(e.flow) : "", tags: tags.slice(0, 4), more: Math.max(0, tags.length - 4) };
   });

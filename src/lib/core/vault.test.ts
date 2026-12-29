@@ -41,7 +41,7 @@ describe("vault", () => {
 });
 
 describe("vault passkey", () => {
-  it("unlocks with a passkey key and drops it when the passphrase changes", async () => {
+  it("unlocks with a passkey key and keeps it when the passphrase changes", async () => {
     const db = name();
     const v = await Vault.open(db);
     await v.create("correct horse");
@@ -57,10 +57,21 @@ describe("vault passkey", () => {
     await v2.unlockWithKey(await deriveKeyFromPrf(prf, salt));
     expect((await v2.getAll()).get("a")).toBe(1);
     await v2.setPassphrase("another phrase");
-    expect(v2.passkey).toBeNull();
-    await v2.setPasskey(await deriveKeyFromPrf(prf, salt), credId, salt);
+    v2.lock();
+    await v2.unlockWithKey(await deriveKeyFromPrf(prf, salt));
+    expect((await v2.getAll()).get("a")).toBe(1);
     await v2.removePasskey();
     expect(v2.passkey).toBeNull();
+  });
+
+  it("drops the passkey when the passphrase is removed", async () => {
+    const v = await Vault.open(name());
+    await v.create("correct horse");
+    const salt = randomBytes(32);
+    await v.setPasskey(await deriveKeyFromPrf(randomBytes(32), salt), randomBytes(16), salt);
+    await v.setPassphrase(null);
+    await v.setPassphrase("correct horse");
+    expect(v.passkey).toBeNull();
   });
 
   it("needs a passphrase first and wipe removes the passkey", async () => {

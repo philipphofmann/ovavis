@@ -90,3 +90,39 @@ describe("personal luteal and excluded cycles", () => {
     expect(diffDays(predict(periods, cycleStats(cycles, periods, DEFAULT_SETTINGS), 1)[0].ovulation, p.start)).toBe(14);
   });
 });
+
+describe("late period", () => {
+  const periods = derivePeriods([...bleed("2026-09-01", 5), ...bleed("2026-09-29", 5)]);
+  const stats = cycleStats(deriveCycles(periods), periods, DEFAULT_SETTINGS);
+  const at = (date: string, today: string) => dayInfo(date, periods, stats, predict(periods, stats, 20, today), today);
+
+  it("expects the period on the predicted day", () => {
+    expect(at("2026-10-27", "2026-10-27")).toMatchObject({ phase: "period", predicted: true });
+  });
+  it("is late from the next day and counts up", () => {
+    expect(at("2026-10-28", "2026-10-28")).toMatchObject({ phase: "late", daysUntilPeriod: -1, cycleDay: 30 });
+    expect(at("2026-11-01", "2026-11-01")).toMatchObject({ phase: "late", daysUntilPeriod: -5 });
+    expect(at("2027-01-05", "2027-01-05")).toMatchObject({ phase: "late", daysUntilPeriod: -70 });
+  });
+  it("predicts nothing for days before the following cycle", () => {
+    expect(at("2026-11-10", "2026-11-01")).toMatchObject({ phase: "late", daysUntilPeriod: null });
+    expect(at("2026-11-24", "2026-11-01")).toMatchObject({ phase: "period", predicted: true });
+  });
+  it("keeps predictions while the period is not due", () => {
+    expect(at("2026-11-24", "2026-10-10")).toMatchObject({ phase: "period", predicted: true });
+  });
+});
+
+describe("period length", () => {
+  const full = ["2026-07-01", "2026-07-29", "2026-08-26", "2026-09-23"].flatMap((d) => bleed(d, 5));
+  const length = (today: string) => {
+    const periods = derivePeriods([...full, ...bleed("2026-10-21", 1)]);
+    return cycleStats(deriveCycles(periods), periods, DEFAULT_SETTINGS, { today }).periodLength;
+  };
+  it("leaves out a period that is still being logged", () => {
+    expect(length("2026-10-21")).toBe(5);
+  });
+  it("counts it once it has ended", () => {
+    expect(length("2026-10-24")).toBe(4);
+  });
+});

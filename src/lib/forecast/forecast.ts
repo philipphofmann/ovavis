@@ -88,7 +88,7 @@ export function forecast(entries: DayEntry[], periods: Period[], today: ISODate,
     if (e.date < first || e.date >= lastEnd) continue;
     const day = cycleDayOf(e.date, periods);
     if (day == null) continue;
-    const idx = done.findIndex((p, i) => e.date >= p.start && e.date < periods[i + 1].start);
+    const idx = done.findIndex((p, i) => e.date >= p.start && e.date < (done[i + 1]?.start ?? lastEnd));
     if (idx < 0) continue;
     for (const t of e.tags) {
       if (!isForecastTag(t)) continue;

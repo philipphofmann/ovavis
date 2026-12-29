@@ -23,6 +23,10 @@ describe("forecast", () => {
     const { periods, entries, cur } = build(2, () => ({ 10: ["pain.cramps"] }));
     expect(forecast(entries, periods, addDays(cur, 8)).lines).toEqual([]);
   });
+  it("keeps working with more cycles than it looks at", () => {
+    const { periods, entries, cur } = build(12, () => ({ 10: ["pain.cramps"] }));
+    expect(forecast(entries, periods, addDays(cur, 8)).lines).toHaveLength(1);
+  });
   it("finds a tag that recurs on the same cycle day", () => {
     const { periods, entries, cur } = build(4, () => ({ 10: ["pain.cramps"] }));
     const f = forecast(entries, periods, addDays(cur, 8));

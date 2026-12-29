@@ -53,12 +53,12 @@ class AppState {
   cycles = $derived(deriveCycles(this.periods));
   excludedCycles = $derived((this.extras["excludedCycles"] as string[] | undefined) ?? []);
   confirmed = $derived(confirmedOvulations(Object.values(this.days), this.periods, this.today));
-  stats = $derived(cycleStats(this.cycles, this.periods, this.settings, { excluded: this.excludedCycles, luteal: personalLuteal(this.confirmed, this.periods, this.excludedCycles) }));
+  stats = $derived(cycleStats(this.cycles, this.periods, this.settings, { excluded: this.excludedCycles, today: this.today, luteal: personalLuteal(this.confirmed, this.periods, this.excludedCycles) }));
   predictions = $derived(predict(this.periods, this.stats, 20, this.today));
   todayInfo = $derived(this.info(this.today));
 
   info(d: ISODate): DayInfo {
-    return dayInfo(d, this.periods, this.stats, this.predictions);
+    return dayInfo(d, this.periods, this.stats, this.predictions, this.today);
   }
 
   async init(dbName?: string, seed?: () => DayEntry[]): Promise<void> {
@@ -96,6 +96,9 @@ class AppState {
     this.vault.lock();
     this.days = {};
     this.customTags = [];
+    this.extras = {};
+    this.settings = { ...DEFAULT_SETTINGS };
+    this.editing = null;
     this.status = "locked";
   }
 
@@ -160,13 +163,30 @@ class AppState {
     }
   }
 
-  async updateSettings(patch: Partial<Settings>): Promise<void> {
-    const next = { ...$state.snapshot(this.settings), ...patch };
-    await this.vault!.put("settings", next);
-    this.settings = next;
+  /** Runs writes that read state first one after the other, so two quick calls do not overwrite each other. */
+  private queue: Promise<unknown> = Promise.resolve();
+  private serial<T>(fn: () => Promise<T>): Promise<T> {
+    const run = this.queue.then(fn);
+    this.queue = run.catch(() => {});
+    return run;
   }
 
-  async addCustomTag(label: string, category: string): Promise<CustomTag> {
+  updateSettings(patch: Partial<Settings>): Promise<void> {
+    return this.serial(async () => {
+      const next = { ...$state.snapshot(this.settings), ...patch };
+      await this.vault!.put("settings", next);
+      this.settings = next;
+    });
+  }
+
+  addCustomTag(label: string, category: string): Promise<CustomTag> {
+    return this.serial(() => this.createTag(label, category));
+  }
+
+  /** A label that already exists in the category returns that tag, so a double tap adds one tag. */
+  private async createTag(label: string, category: string): Promise<CustomTag> {
+    const same = this.customTags.find((t) => t.category === category && t.label === label.trim());
+    if (same) return same;
     const slug = label.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "tag";
     let id = "custom." + slug;
     for (let i = 2; this.customTags.some((t) => t.id === id); i++) id = `custom.${slug}_${i}`;
@@ -205,10 +225,11 @@ class AppState {
   async importData(d: AppData, mode: "merge" | "replace"): Promise<number> {
     const items: [string, unknown][] = [];
     const days = mode === "replace" ? {} : { ...$state.snapshot(this.days) };
-    if (mode === "replace") {
-      for (const k of Object.keys(this.days)) await this.vault!.delete("day:" + k);
-      for (const t of this.customTags) await this.vault!.delete("tag:" + t.id);
-    }
+    const old = mode !== "replace" ? [] : [
+      ...Object.keys(this.days).map((k) => "day:" + k),
+      ...this.customTags.map((t) => "tag:" + t.id),
+      ...Object.keys(this.extras).map((k) => "x:" + k),
+    ];
     for (const e of d.days) {
       const cur = days[e.date];
       if (!cur || (e.updatedAt ?? 0) >= (cur.updatedAt ?? 0)) { days[e.date] = e; items.push(["day:" + e.date, e]); }
@@ -218,7 +239,8 @@ class AppState {
     if (mode === "replace" && d.settings) items.push(["settings", { ...DEFAULT_SETTINGS, ...d.settings }]);
     const extras = mode === "replace" ? {} : { ...this.extras };
     for (const [k, v] of Object.entries(d.extras ?? {})) if (mode === "replace" || !(k in extras)) { extras[k] = v; items.push(["x:" + k, v]); }
-    await this.vault!.putMany(items);
+    // Deletes and writes share one transaction. A failed import changes nothing.
+    await this.vault!.putMany(items, old);
     this.days = days;
     this.customTags = tags;
     this.extras = extras;

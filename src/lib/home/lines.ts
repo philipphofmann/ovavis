@@ -7,8 +7,8 @@ export function periodLine(i: Pick<DayInfo, "phase" | "cycleDay" | "daysUntilPer
   const d = i.daysUntilPeriod;
   if (i.phase === "unknown") return t("Welcome");
   if (i.phase === "period") return t("Period day {n}", { n: i.cycleDay ?? 0 });
-  if (i.phase === "late" || (d != null && d < 0)) {
-    const n = Math.abs(d ?? 0);
+  if (d != null && d < 0) {
+    const n = -d;
     return n === 1 ? t("1 day late") : t("{n} days late", { n });
   }
   if (d == null) return "";

@@ -115,9 +115,12 @@ export class Vault {
 
   lock(): void { if (this.meta?.locked) this.key = null; }
 
-  /** Sets, changes or removes the passphrase. The data key stays the same. */
+  /** Sets, changes or removes the passphrase. The data key stays the same, so a passkey keeps working after a change. */
   async setPassphrase(passphrase: string | null): Promise<void> {
-    await this.writeMeta(await this.metaFor(passphrase ?? undefined));
+    const next = await this.metaFor(passphrase ?? undefined);
+    // Without a passphrase there is no lock, so the passkey goes too.
+    const passkey = next.locked ? this.meta?.passkey : undefined;
+    await this.writeMeta(passkey ? { ...next, passkey } : next);
   }
 
   async getAll<T>(): Promise<Map<string, T>> {
@@ -134,11 +137,13 @@ export class Vault {
     await this.putMany([[id, value]]);
   }
 
-  async putMany(items: [string, unknown][]): Promise<void> {
+  /** Deletes `remove` and then writes `items`, all in one transaction. */
+  async putMany(items: [string, unknown][], remove: string[] = []): Promise<void> {
     const k = this.requireKey();
     const sealed = await Promise.all(items.map(async ([id, v]) => [id, await sealJSON(k, v)] as const));
     const tx = this.db.transaction("records", "readwrite");
     const store = tx.objectStore("records");
+    for (const id of remove) store.delete(id);
     for (const [id, s] of sealed) store.put(s, id);
     await done(tx);
   }

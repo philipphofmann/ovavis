@@ -53,7 +53,7 @@ Ovavis is an open source period tracker. It is a progressive web app, so it inst
 
 ## Home ring
 
-The Today screen shows a ring with your cycle day and your phase. Colors mark the period, the follicular phase, the fertile window, ovulation and the luteal phase. Drag along the ring or use the arrow keys to move through any day of the cycle, past or ahead. The day card below shows what you logged, or what the app predicts for that day. Two pills below the day card open the Tips for today sheet and the Share with partner sheet. The tips sheet explains the phase and has ideas with a source icon for each study.
+The Today screen shows a ring with your cycle day and your phase. Colors mark the period, the follicular phase, the fertile window, ovulation and the luteal phase. Drag along the ring or use the arrow keys to move through any day of the cycle, past or ahead. The day card below shows what you logged, or what the app predicts for that day. When your period does not start on the expected day, the app shows how many days it is late. Two pills below the day card open the Tips for today sheet and the Share with partner sheet. The tips sheet explains the phase and has ideas with a source icon for each study.
 
 <table>
   <tr>

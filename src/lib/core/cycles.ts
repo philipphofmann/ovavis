@@ -55,12 +55,16 @@ export interface StatsOptions {
   /** Start dates of cycles to leave out of the numbers. */
   excluded?: string[];
   luteal?: number;
+  /** With today set, a period that can still grow does not count toward the period length. */
+  today?: ISODate;
 }
 
 export function cycleStats(cycles: Cycle[], periods: Period[], s: Settings, opts: StatsOptions = {}): Stats {
   const skip = opts.excluded ?? [];
   const valid = cycles.filter((c) => c.length >= MIN_CYCLE && c.length <= MAX_CYCLE && !skip.includes(c.start)).slice(-WINDOW);
-  const recentPeriods = periods.filter((p) => !skip.includes(p.start)).slice(-WINDOW);
+  const last = periods[periods.length - 1];
+  const open = last && opts.today && diffDays(last.end, opts.today) <= MERGE_GAP ? last : null;
+  const recentPeriods = periods.filter((p) => p !== open && !skip.includes(p.start)).slice(-WINDOW);
   const luteal = opts.luteal;
   const periodLength = recentPeriods.length
     ? Math.round(recentPeriods.reduce((a, p) => a + p.length, 0) / recentPeriods.length)
@@ -135,8 +139,12 @@ export interface DayInfo {
   daysUntilPeriod: number | null;
 }
 
-/** Describe one calendar day from logged periods and predictions. */
-export function dayInfo(date: ISODate, periods: Period[], stats: Stats, preds: PredictedCycle[]): DayInfo {
+/**
+ * Describe one calendar day from logged periods and predictions.
+ * With today set, the period is late from the day after the expected start until the user logs it.
+ * Days up to the next predicted cycle then stay late, because nothing is known about them.
+ */
+export function dayInfo(date: ISODate, periods: Period[], stats: Stats, preds: PredictedCycle[], today?: ISODate): DayInfo {
   // The logged period that starts on or before the date.
   let cur: Period | undefined;
   for (const p of periods) if (p.start <= date) cur = p; else break;
@@ -145,6 +153,16 @@ export function dayInfo(date: ISODate, periods: Period[], stats: Stats, preds: P
 
   if (cur && date <= cur.end) {
     return { cycleDay: diffDays(cur.start, date) + 1, phase: "period", predicted: false, daysUntilPeriod: null };
+  }
+  const lastLogged = periods[periods.length - 1];
+  if (today && cur && cur === lastLogged) {
+    const expected = addDays(cur.start, stats.cycleLength);
+    if (today > expected && date > expected) {
+      const resume = preds.find((p) => p.start > today && p.start > expected)?.start;
+      if (date <= today || (resume && date < resume)) {
+        return { cycleDay: diffDays(cur.start, date) + 1, phase: "late", predicted: false, daysUntilPeriod: date <= today ? -diffDays(expected, date) : null };
+      }
+    }
   }
   const predHit = preds.find((p) => date >= p.start && date <= p.periodEnd);
   if (predHit && !nextLogged) {
@@ -163,8 +181,6 @@ export function dayInfo(date: ISODate, periods: Period[], stats: Stats, preds: P
   if (nextLogged) {
     const ov = addDays(nextLogged.start, -(stats.luteal ?? LUTEAL));
     phase = date === ov ? "ovulation" : date >= addDays(ov, -5) && date <= addDays(ov, 1) ? "fertile" : date < ov ? "follicular" : "luteal";
-  } else if (!predicted && cycleDay > stats.cycleMax + 1 && cycleDay > stats.cycleLength) {
-    phase = "late";
   } else {
     const p = preds.find((x) => x.start > date);
     if (!p) phase = "unknown";
